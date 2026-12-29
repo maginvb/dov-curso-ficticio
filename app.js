@@ -1779,7 +1779,7 @@ const hub=$('hub')
 $('brand').insertAdjacentHTML('beforebegin','<button id="backHome" class="learner" aria-label="Inicio">'+icon('home')+'</button>')
 $('backHome').onclick=()=>page('home')
 $('brand').onclick=()=>{if(course&&!course.admin)page('home')}
-$('dock').innerHTML=Object.entries(sections).map(([k,[i,t]])=>'<button data-page="'+k+'">'+icon(i)+t+'</button>').join('')
+$('dock').innerHTML=Object.entries(sections).map(([k,[i,t]])=>'<button data-page="'+k+'" data-nombre="'+t+'">'+icon(i)+t+'</button>').join('')
 for(const button of $('dock').children)button.onclick=()=>page(button.dataset.page)
 function markNav(view){
   for(const b of $('dock').children)b.setAttribute('aria-current',b.dataset.page===view?'page':'false')
@@ -1907,6 +1907,8 @@ function about29(){
     ${'<button class="outline requirements29">'+icon('seal')+' Ver requisitos del certificado</button>'}</div>`
 }
 const arte30=n=>'<img class="arte30" alt="" src="archivo/'+n+'.svg">'
+// «Curso ficticio» va como etiqueta, fuera del título.
+function titulo30(){const [t,e]=course.name.split(' · ');return esc(t)+(e?' <span class="et30">'+esc(e)+'</span>':'')}
 function resumen30(final){
   const c=chapters29().filter(g=>!course.items[g.ids[0]].intro).length
   return c+' capítulos · '+course.items.length+' lecciones'+(final&&course.items.some(l=>l.finalCase)?' · 1 simulador final':'')
@@ -1945,8 +1947,8 @@ function page(view,keepScroll=false){
   let html='<h1>'+sections[view][1]+'</h1>'
   if(view==='home'){
     const first=esc(course.user.trim().split(/\s+/)[0])
-    html=`<p class="hello29">¡Hola, ${first}!</p><h1>${complete?'Terminaste tu curso':num||l.pos?'Continúa tu curso':'Empieza tu curso'}</h1>
-    <div class="gran30">${arte30('a0')}<div><small>${resumen30()}</small><h2>${esc(course.name)}</h2>${summary}${cta}</div></div>${shortcuts}
+    html=`<h1>${first}, ${complete?'completaste tu curso':num||l.pos?'tu potencial sigue creciendo':'hoy despega tu potencial'}</h1>
+    <div class="gran30">${arte30('a0')}<div><small>${resumen30()}</small><h2>${titulo30()}</h2>${summary}${cta}</div></div>${shortcuts}
     <h2 class="sec30">Próximos cursos</h2><div class="cursos30">${['Reuniones que sí deciden','Feedback que se entiende','Tu tiempo como jefe'].map((t,n)=>'<div>'+arte30('p'+(n+1))+'<div><h3>'+t+'</h3><p>Próximamente</p></div></div>').join('')}</div>`
   }else if(view==='library'){
     const saved=list.map((l,j)=>l.saved?j:-1).filter(j=>j>=0)
@@ -1954,7 +1956,7 @@ function page(view,keepScroll=false){
     html+=(files?'<h2>Materiales del curso</h2>'+files:'')+'<h2>Lecciones guardadas</h2>'+(saved.length?rows29(saved,true):'<p>Aún no guardas lecciones. Toca el marcador de una lección para encontrarla aquí.</p>')+shortcuts
   }else if(view==='classes'){
     const paso=pendingStep(l),titulo=complete?'¡Aprobaste el curso!':paso===4?'Simulador final':paso===2?'Test del capítulo':esc(l.name)
-    html=`<button class="volver30" id="volver30">‹ Inicio</button><h1>${esc(course.name)}</h1><p class="cuenta30">${resumen30(true)}</p>
+    html=`<button class="volver30" id="volver30">‹ Inicio</button><h1>${titulo30()}</h1><p class="cuenta30">${resumen30(true)}</p>
     <div class="gran30 chica30">${arte30('a'+Math.max(0,list.indexOf(l)))}<div><small>${complete?'Curso completado':paso===4?'Tu primera semana como jefe':paso===2?esc(l.chapter):'Lección '+(i+1)+' · '+time(l.duration)}</small><h2>${titulo}</h2>${summary}${cta}</div></div>
     <h2 class="sec30">Lecciones del curso</h2>${temario30(complete?-1:i,paso)}${about29()}`
   }
@@ -1963,7 +1965,7 @@ function page(view,keepScroll=false){
   }else if(view==='certs'){
     const req=(a,b,t)=>`<p class="req29">${icon(a===b?'tick':'list')} ${t}<strong>${a} de ${b}</strong></p>`
     const tests=list.filter(l=>l.quiz.length),cases=list.filter(l=>l.story)
-    html+=`<h2>${esc(course.name)}</h2>${req(list.filter(videoReady).length,total,'Videos completados')}
+    html+=`<h2>${titulo30()}</h2>${req(list.filter(videoReady).length,total,'Videos completados')}
       ${tests.length?req(tests.filter(l=>l.passed).length,tests.length,'Tests aprobados'):''}
       ${cases.length?req(cases.filter(l=>l.casePassed).length,cases.length,cases.length===1?'Simulador aprobado':'Simuladores aprobados'):''}
       ${req(+course.issued,1,course.issued?'Certificado emitido':'Opinión al finalizar')}

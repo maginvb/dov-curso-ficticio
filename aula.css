@@ -1420,3 +1420,38 @@ button.primary:hover,.student #panel .primary:hover,dialog .primary:hover,.prima
 aside :focus-visible,.tools :focus-visible{outline-color:white!important}
 dialog::backdrop,.student dialog::backdrop{background:rgb(20 26 34/.62)!important}
 .student #veil{background:rgb(20 26 34/.62)!important}
+
+/* Títulos casi negros: el azul queda para lo que se pulsa. */
+.student #hub h1,.student #hub h2,.student #hub h3,.student #hub .caps30 h3,.student #hub .cursos30 h3,.student #hub .gran30 h2,.student #panel h1,.student #panel h2,.student #panel h3,.student .res30 b,#modal h2{color:#17212e}
+.et30{display:inline-block;margin-left:12px;padding:3px 10px;border-radius:20px;background:#eaf0f6;color:#33475c;font:600 14px/1.4 'Work Sans',sans-serif;letter-spacing:0;vertical-align:3px;white-space:nowrap}
+.student #hub[data-view=home] h1{margin:0 0 16px}
+@media(max-width:850px){.et30{display:table;margin:6px 0 0}}
+
+/* PC: menú al costado; en la lección se reduce a íconos. */
+@media screen and (min-width:851px){
+.student{--riel:220px}
+.student:has(#hub[hidden]){--riel:72px}
+.student #dock{position:fixed;left:0;top:68px;bottom:0;width:var(--riel);height:auto;margin:0;padding:18px 12px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;background:#003e84;z-index:6;overflow:visible;border:0}
+.student #dock button{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;flex:none;width:100%;height:48px;padding:0 14px;border:0;border-radius:10px;background:none;color:white;font-size:15px;font-weight:500}
+.student #dock button svg{display:block;width:21px;height:21px;flex:none}
+.student #dock button:hover{background:#002a5c}
+.student #dock button[aria-current=page]{background:white;color:#003e84;font-weight:600}
+.student #dock [data-page=library],.student #dock [data-page=certs]{display:flex}
+.student #dock button:focus-visible{outline:3px solid white;outline-offset:-5px}
+.student #dock button[aria-current=page]:focus-visible{outline-color:#003e84}
+.student:has(#hub[hidden]) #dock{background:#002a5c}
+.student:has(#hub[hidden]) #dock button{font-size:0;gap:0;padding:0;justify-content:center}
+.student:has(#hub[hidden]) #dock button:not([aria-current=page]):hover{background:#003e84}
+.student:has(#hub[hidden]) #dock button:is(:hover,:focus-visible):after{content:attr(data-nombre)/"";position:absolute;left:58px;top:6px;padding:7px 12px;border-radius:8px;background:#17212e;color:white;font-size:14px;font-weight:500;line-height:22px;white-space:nowrap;pointer-events:none}
+.student #hub,.student main,.student #support{margin-left:var(--riel)!important;width:calc(100% - var(--riel))!important;max-width:none!important}
+.student #hub{padding:26px clamp(24px,3vw,44px) 40px}
+.student #hub>*{max-width:1180px}
+.student header #brand{order:-1}.student header #menu{margin-left:14px}
+.gran30{grid-template-columns:118px minmax(0,1fr);gap:30px;padding:18px 24px}.gran30 .arte30{aspect-ratio:9/14;object-position:50% 70%}
+.student #hub .gran30 h2{font-size:27px;margin:4px 0 10px}
+.student #hub .sec30{margin:24px 0 12px}
+.student #hub .volver30{margin-top:-8px}
+.cursos30>div{grid-template-columns:84px 1fr;padding:12px}.cursos30 .arte30{aspect-ratio:9/13;object-position:50% 80%}
+}
+@media screen and (min-width:851px) and (max-width:1100px){.cursos30{gap:12px}.cursos30>div{grid-template-columns:60px 1fr;gap:12px}.cursos30 h3{font-size:16px}.caps30{gap:12px}.student{--riel:196px}.student #dock button{padding:0 10px;gap:10px}}
+@media(max-width:1100px){.et30{display:table;margin:6px 0 0}#findLesson{width:44px;min-width:44px}}
