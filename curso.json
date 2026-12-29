@@ -1,0 +1,461 @@
+{
+ "name": "Liderazgo para jefes nuevos · Curso ficticio",
+ "items": [
+  {
+   "steps": [],
+   "watchMin": 90,
+   "quizMin": 0,
+   "maxTries": 3,
+   "caseMax": 3,
+   "id": "deecac368dabf861009cbb754357d7c4",
+   "name": "Bienvenida al curso",
+   "chapter": "Introducción",
+   "desc": "Conoce a Valeria y cómo está armado el curso.",
+   "text": "0:00 Te doy la bienvenida a Liderazgo para jefes nuevos.\n0:03 Vas a acompañar a Valeria, que ayer era recepcionista en una clínica y hoy dirige a sus compañeros.\n0:11 Verás tres capítulos con tres lecciones cortas cada uno.\n0:15 Cada capítulo cierra con un test de tres preguntas.\n0:20 Al final entrarás a un simulador y dirigirás a tu propio equipo durante una semana.",
+   "duration": 25.68,
+   "quiz": [],
+   "case": [],
+   "scenario": "",
+   "video": "v1",
+   "attachment": "",
+   "resource": "",
+   "sim": "",
+   "rev": "7126aa6da433ce04ae25854382644229",
+   "ideas": "0:11 Aprende en tres capítulos\n0:15 Practica con un test\n0:20 Decide en el simulador",
+   "guides": [],
+   "chapterTest": false,
+   "intro": true,
+   "finalCase": false,
+   "coverFile": "c1",
+   "week21": false,
+   "correctChoice": null
+  },
+  {
+   "steps": [],
+   "watchMin": 90,
+   "quizMin": 0,
+   "maxTries": 3,
+   "caseMax": 3,
+   "id": "4b17b1d48f35e88b01a945529634d52b",
+   "name": "De colega a jefe",
+   "chapter": "Tu nuevo rol",
+   "desc": "Tu trabajo ya no es atender más rápido. Es que el equipo atienda bien, también cuando tú no estás.",
+   "text": "0:00 Es lunes y la sala de espera está llena.\n0:03 Valeria se sienta en la ventanilla y atiende ella misma, porque es lo que mejor hace.\n0:09 Cuando pasas a ser jefe cambia tu resultado.\n0:12 Ya no cuenta cuántos pacientes atiendes tú, sino que nadie quede sin atender.\n0:18 Si ocupas un puesto, dejas de ver los demás.\n0:22 Tu tarea es asegurar que cada puesto tenga a alguien.\n0:26 Antes de ponerte a hacer una tarea, pregúntate qué pasaría si te llaman en cinco minutos.\n0:32 Si todo se detiene, falta un acuerdo.",
+   "duration": 36.32,
+   "quiz": [],
+   "case": [],
+   "scenario": "",
+   "video": "v2",
+   "attachment": "",
+   "resource": "",
+   "sim": "",
+   "rev": "74f5c0451f3524b8ecda9f2bbf0fa1a8",
+   "ideas": "0:09 Tu resultado es el del equipo\n0:18 Cuida el puesto, no lo ocupes\n0:26 Hazte una pregunta",
+   "guides": [],
+   "chapterTest": false,
+   "intro": false,
+   "finalCase": false,
+   "coverFile": "c2",
+   "week21": false,
+   "correctChoice": null
+  },
+  {
+   "steps": [],
+   "watchMin": 90,
+   "quizMin": 0,
+   "maxTries": 3,
+   "caseMax": 3,
+   "id": "01905175e8cd954a93c40a81ca269b93",
+   "name": "Organiza la cobertura",
+   "chapter": "Tu nuevo rol",
+   "desc": "Un relevo funciona cuando alguien avisa, alguien responde y nadie sale antes.",
+   "text": "0:00 Carla sale un momento por una historia clínica.\n0:03 Bruno cree que cubre Diego, y Diego cree que cubre Bruno.\n0:08 Pedir ayuda al aire no asigna a nadie.\n0:11 Di el nombre de quien toma el puesto.\n0:14 El relevo existe cuando la otra persona responde.\n0:18 Hasta escuchar «yo cubro», quien sale todavía no sale.\n0:23 Practícalo dos minutos antes de abrir.\n0:26 Un ensayo corto muestra lo que un anuncio deja sin resolver.",
+   "duration": 30.76,
+   "quiz": [],
+   "case": [],
+   "scenario": "",
+   "video": "v3",
+   "attachment": "r3",
+   "resource": "Tarjeta de relevo.pdf",
+   "sim": "",
+   "rev": "b7f57192f0c8397a0a952aeac28ef0e0",
+   "ideas": "0:08 Nombra a la persona\n0:14 Espera la respuesta\n0:23 Ensáyalo antes de abrir",
+   "guides": [],
+   "chapterTest": false,
+   "intro": false,
+   "finalCase": false,
+   "coverFile": "c3",
+   "week21": false,
+   "correctChoice": null
+  },
+  {
+   "steps": [],
+   "watchMin": 90,
+   "quizMin": 0,
+   "maxTries": 3,
+   "caseMax": 3,
+   "id": "754d0da77a440c705bbe87da9f3c5e3d",
+   "name": "Mide lo que mueves",
+   "chapter": "Tu nuevo rol",
+   "desc": "Mover a una persona puede arreglar una fila y alargar otra. Mide las dos.",
+   "text": "0:00 Valeria pasa a Diego del teléfono a la ventanilla.\n0:03 La fila desaparece, pero las llamadas quedan sin contestar.\n0:08 Cuando mueves a alguien, un puesto gana y otro pierde.\n0:12 Mira los dos números, no solo el que querías mejorar.\n0:17 Prueba el cambio en un solo turno y mide ambas esperas.\n0:21 Así decides con datos y no con una impresión.\n0:25 Si tú ayudaste durante la prueba, el resultado te incluye.\n0:29 Repítela con las personas que estarán cuando tú faltes.",
+   "duration": 33.88,
+   "quiz": [
+    {
+     "q": "Falta gente en la caja y tú sabes hacerlo rápido. ¿Qué haces como jefe?",
+     "o": [
+      "Atiendo la caja hasta que baje la fila y luego vuelvo a lo mío.",
+      "Defino quién cubre la caja y sigo mirando los demás puestos.",
+      "Pido a todos que se apuren y espero a que la fila baje sola.",
+      "Cierro otro puesto y me quedo yo atendiendo toda la mañana."
+     ],
+     "right": 1,
+     "why": "Si ocupas la caja dejas de ver el resto. Tu resultado es que cada puesto esté cubierto, también cuando te llamen."
+    },
+    {
+     "q": "¿Cuándo puede dejar su puesto quien pide un relevo?",
+     "o": [
+      "Cuando termina de escribir el aviso en el chat del grupo.",
+      "Cuando ve que hay un compañero desocupado cerca de su puesto.",
+      "Cuando ha avisado en voz alta a todos los que están en la sala.",
+      "Cuando la persona nombrada responde que ya lo cubre."
+     ],
+     "right": 3,
+     "why": "Avisar no garantiza que alguien haya escuchado. El relevo existe cuando la otra persona responde."
+    },
+    {
+     "q": "Pasas a una persona del almacén a la tienda. ¿Qué mides?",
+     "o": [
+      "La espera en la tienda y también la del almacén.",
+      "La espera en la tienda, que es la que querías bajar.",
+      "La opinión de la persona que cambió de puesto ese día.",
+      "El total de ventas del mes, para compararlo con el anterior."
+     ],
+     "right": 0,
+     "why": "El puesto que pierde a la persona puede empeorar. Medir los dos muestra si resolviste el problema o solo lo moviste."
+    }
+   ],
+   "case": [],
+   "scenario": "",
+   "video": "v4",
+   "attachment": "",
+   "resource": "",
+   "sim": "",
+   "rev": "b08d32aaea7aeaa41a3a6fc99db0d7e8",
+   "ideas": "0:09 Mide también lo que dejas\n0:17 Prueba en pequeño\n0:25 Que funcione sin ti",
+   "guides": [
+    {
+     "at": -1,
+     "hint": "Repasa «De colega a jefe», cuando Valeria ocupa la ventanilla."
+    },
+    {
+     "at": -1,
+     "hint": "Repasa «Organiza la cobertura», en la segunda idea."
+    },
+    {
+     "at": -1,
+     "hint": "Repasa «Mide lo que mueves», en la comparación de las dos esperas."
+    }
+   ],
+   "chapterTest": true,
+   "intro": false,
+   "finalCase": false,
+   "coverFile": "c4",
+   "week21": false,
+   "correctChoice": null,
+   "testScope": [
+    "01905175e8cd954a93c40a81ca269b93",
+    "4b17b1d48f35e88b01a945529634d52b",
+    "754d0da77a440c705bbe87da9f3c5e3d"
+   ]
+  },
+  {
+   "steps": [],
+   "watchMin": 90,
+   "quizMin": 0,
+   "maxTries": 3,
+   "caseMax": 3,
+   "id": "6f0a2f56e548d2273f39fd9b735e1a0c",
+   "name": "Escucha la objeción",
+   "chapter": "Conversaciones difíciles",
+   "desc": "Una objeción suele señalar un trabajo que quedó sin cubrir.",
+   "text": "0:00 Valeria propone un horario nuevo y Bruno lo cuestiona frente al equipo.\n0:04 Ella podría imponerlo. Prefiere preguntar.\n0:09 Detrás de una objeción suele haber una tarea sin dueño.\n0:13 Pregunta qué parte del trabajo queda descubierta.\n0:17 Un caso concreto se puede resolver entre todos.\n0:20 Una opinión solo se puede discutir.\n0:24 Una votación decide quién gana, pero puede dejar el problema intacto.\n0:29 Prueba el acuerdo con el ejemplo antes de cerrarlo.",
+   "duration": 32.88,
+   "quiz": [],
+   "case": [],
+   "scenario": "",
+   "video": "v5",
+   "attachment": "",
+   "resource": "",
+   "sim": "",
+   "rev": "e32ae7c6f7383f164ea86e9c807f6ad4",
+   "ideas": "0:09 Busca el trabajo pendiente\n0:17 Pide un ejemplo real\n0:24 Votar no siempre resuelve",
+   "guides": [],
+   "chapterTest": false,
+   "intro": false,
+   "finalCase": false,
+   "coverFile": "c5",
+   "week21": false,
+   "correctChoice": null
+  },
+  {
+   "steps": [],
+   "watchMin": 90,
+   "quizMin": 0,
+   "maxTries": 3,
+   "caseMax": 3,
+   "id": "28cbfd0623658a013df831433a35a55f",
+   "name": "Corrige en privado",
+   "chapter": "Conversaciones difíciles",
+   "desc": "Primero los hechos y en privado. Después, una acción que ambos puedan comprobar.",
+   "text": "0:00 Carla dejó la ventanilla y un paciente esperó seis minutos.\n0:04 Valeria no lo comenta en la reunión. La busca a solas.\n0:09 Un hecho se puede revisar. Una etiqueta solo se puede negar.\n0:14 Di qué pasó, cuándo y qué efecto tuvo.\n0:18 Pregunta cómo lo vivió la otra persona.\n0:21 Muchas veces falló el acuerdo, no la persona.\n0:25 Pedir más cuidado no cambia nada.\n0:28 Practiquen juntos lo que harán distinto la próxima vez.",
+   "duration": 32.32,
+   "quiz": [],
+   "case": [],
+   "scenario": "",
+   "video": "v6",
+   "attachment": "r6",
+   "resource": "Guía para corregir en privado.pdf",
+   "sim": "",
+   "rev": "af9f5777fc82af33bbe0532e6693fd04",
+   "ideas": "0:09 Describe el hecho\n0:18 Escucha antes de corregir\n0:25 Practiquen la solución",
+   "guides": [],
+   "chapterTest": false,
+   "intro": false,
+   "finalCase": false,
+   "coverFile": "c6",
+   "week21": false,
+   "correctChoice": null
+  },
+  {
+   "steps": [],
+   "watchMin": 90,
+   "quizMin": 0,
+   "maxTries": 3,
+   "caseMax": 3,
+   "id": "cfbfad33ee82dd1d528f252509fdbb75",
+   "name": "Cierra con un acuerdo",
+   "chapter": "Conversaciones difíciles",
+   "desc": "Un buen cierre dice quién hace qué, cuándo y cómo se comprueba.",
+   "text": "0:00 La reunión termina bien y todos asienten.\n0:03 Dos días después nadie hizo nada distinto.\n0:07 Un acuerdo tiene un responsable, una acción y un momento.\n0:11 Si falta uno, todavía es una intención.\n0:15 Elige una conducta que ambos puedan ver.\n0:18 Un mensaje enviado no prueba que alguien lo leyó.\n0:22 Lo que sirve para uno suele servir para todos.\n0:26 Comparte el acuerdo con el equipo sin contar de quién nació.",
+   "duration": 30.28,
+   "quiz": [
+    {
+     "q": "Alguien critica tu propuesta en plena reunión. ¿Cómo respondes?",
+     "o": [
+      "Propongo votar ahora mismo para no alargar la reunión.",
+      "Le digo que lo hablaremos otro día y continúo con mi plan.",
+      "Le pido un ejemplo y probamos la propuesta con ese caso.",
+      "Explico otra vez la propuesta, con más detalle y más calma."
+     ],
+     "right": 2,
+     "why": "El ejemplo muestra qué trabajo queda sin cubrir. Votar o insistir deja ese problema sin resolver."
+    },
+    {
+     "q": "Un compañero dejó su puesto y hubo una queja. ¿Cómo empiezas?",
+     "o": [
+      "En la reunión, pido que explique a todos qué ocurrió.",
+      "Por el chat del grupo, recuerdo que nadie debe salir.",
+      "A solas, le digo que debe ser más responsable con su puesto.",
+      "A solas, le digo qué pasó y pregunto cómo lo vivió."
+     ],
+     "right": 3,
+     "why": "En privado y con hechos la persona puede contar qué falló. Exponerla o etiquetarla cierra la conversación."
+    },
+    {
+     "q": "¿Cuál de estos acuerdos se puede comprobar?",
+     "o": [
+      "Desde hoy no salgo hasta que alguien me responda.",
+      "A partir de ahora voy a estar mucho más atento.",
+      "Trataremos de comunicarnos mejor entre todos.",
+      "Voy a avisar por el chat siempre que me acuerde."
+     ],
+     "right": 0,
+     "why": "Se puede ver si esperó o no una respuesta. Las otras frases expresan una intención."
+    }
+   ],
+   "case": [],
+   "scenario": "",
+   "video": "v7",
+   "attachment": "",
+   "resource": "",
+   "sim": "",
+   "rev": "24873ece59276abaef796d254a6bcb3a",
+   "ideas": "0:07 Quién, qué y cuándo\n0:15 Que se pueda comprobar\n0:22 Llévalo al equipo sin señalar",
+   "guides": [
+    {
+     "at": -1,
+     "hint": "Repasa «Escucha la objeción», en la segunda idea."
+    },
+    {
+     "at": -1,
+     "hint": "Repasa «Corrige en privado», en las dos primeras ideas."
+    },
+    {
+     "at": -1,
+     "hint": "Repasa «Cierra con un acuerdo», en la segunda idea."
+    }
+   ],
+   "chapterTest": true,
+   "intro": false,
+   "finalCase": false,
+   "coverFile": "c7",
+   "week21": false,
+   "correctChoice": null,
+   "testScope": [
+    "28cbfd0623658a013df831433a35a55f",
+    "6f0a2f56e548d2273f39fd9b735e1a0c",
+    "cfbfad33ee82dd1d528f252509fdbb75"
+   ]
+  },
+  {
+   "steps": [],
+   "watchMin": 90,
+   "quizMin": 0,
+   "maxTries": 3,
+   "caseMax": 3,
+   "id": "8ce348190fb1af5b59aaeba501ad31ef",
+   "name": "Delega con límites",
+   "chapter": "Delegar con claridad",
+   "desc": "Quien recibe el encargo necesita saber qué puede decidir y qué no.",
+   "text": "0:00 Valeria estará fuera una mañana y deja a Carla a cargo.\n0:04 Carla no sabe hasta dónde puede decidir.\n0:07 Nombra las decisiones que entregas.\n0:10 Así la persona actúa sin llamarte por todo.\n0:14 Aclara también lo que sigues decidiendo tú.\n0:17 Un límite dicho a tiempo evita promesas que luego hay que deshacer.\n0:22 Acuerden una hora para revisar cómo va.\n0:25 Así das autonomía y no pierdes de vista el resultado.",
+   "duration": 29.16,
+   "quiz": [],
+   "case": [],
+   "scenario": "",
+   "video": "v8",
+   "attachment": "",
+   "resource": "",
+   "sim": "",
+   "rev": "5764b3dacb24a4a3a7955121853a2a58",
+   "ideas": "0:07 Di qué puede decidir\n0:14 Di dónde está el límite\n0:22 Fija cuándo revisan",
+   "guides": [],
+   "chapterTest": false,
+   "intro": false,
+   "finalCase": false,
+   "coverFile": "c8",
+   "week21": false,
+   "correctChoice": null
+  },
+  {
+   "steps": [],
+   "watchMin": 90,
+   "quizMin": 0,
+   "maxTries": 3,
+   "caseMax": 3,
+   "id": "687ebb7ca8351f4289b4bc349a094589",
+   "name": "Define quién decide",
+   "chapter": "Delegar con claridad",
+   "desc": "Si dos personas quieren cosas distintas y tú no estás, alguien tiene que poder decidir.",
+   "text": "0:00 Valeria dejó a Bruno y a Diego decidir juntos.\n0:03 Los dos tienen razón y la fila sigue creciendo.\n0:07 Pueden opinar varios, pero decide uno.\n0:11 Di su nombre antes de irte.\n0:14 Un criterio simple evita discutir en plena hora punta.\n0:17 Por ejemplo, mover apoyo cuando esperan tres personas.\n0:22 Si todo cambio espera tu llamada, el equipo se detiene contigo.\n0:27 Deja resuelto quién puede actuar.",
+   "duration": 30.44,
+   "quiz": [],
+   "case": [],
+   "scenario": "",
+   "video": "v9",
+   "attachment": "r9",
+   "resource": "Hoja para delegar.pdf",
+   "sim": "",
+   "rev": "1e899d965d952cfeb7bee8bb3d75e90e",
+   "ideas": "0:07 Un responsable por decisión\n0:14 Deja un criterio\n0:23 No seas la única salida",
+   "guides": [],
+   "chapterTest": false,
+   "intro": false,
+   "finalCase": false,
+   "coverFile": "c9",
+   "week21": false,
+   "correctChoice": null
+  },
+  {
+   "steps": [],
+   "watchMin": 90,
+   "quizMin": 0,
+   "maxTries": 3,
+   "caseMax": 3,
+   "id": "797b7f17ff6a7f204c867d6264d02553",
+   "name": "Haz seguimiento sin intervenir",
+   "chapter": "Delegar con claridad",
+   "desc": "Revisa el resultado a la hora acordada y deja que la persona explique primero.",
+   "text": "0:00 Valeria está fuera y tiene el teléfono en la mano.\n0:03 Acordaron revisar a las doce.\n0:06 Cada llamada le dice al equipo que todavía decides tú.\n0:10 Espera el momento que acordaron.\n0:13 A la vuelta, revisen las dos esperas y los cambios del turno.\n0:18 Los datos permiten hablar sin buscar culpables.\n0:22 Deja que la persona cuente sus decisiones antes de opinar.\n0:26 Ahora te toca a ti. Haz el test y entra al simulador.",
+   "duration": 30.88,
+   "quiz": [
+    {
+     "q": "Dejas a alguien a cargo por una mañana. ¿Qué le dices?",
+     "o": [
+      "Que confío en su criterio y que haga lo que crea conveniente.",
+      "Que siga la lista de tareas y no cambie nada hasta mi vuelta.",
+      "Qué puede cambiar, qué apruebo yo y a qué hora revisamos.",
+      "Que me escriba antes de cada cambio para darle mi aprobación."
+     ],
+     "right": 2,
+     "why": "Con decisiones, límites y una hora de revisión puede actuar sin adivinar ni esperarte."
+    },
+    {
+     "q": "Dos personas quieren mover el apoyo a sitios distintos y tú no estarás. ¿Qué dejas acordado?",
+     "o": [
+      "Que conversen hasta que los dos estén de acuerdo.",
+      "Quién decide y con qué criterio se mueve el apoyo.",
+      "Que me llamen y yo decido según lo que me cuenten.",
+      "Que el apoyo se quede fijo aunque cambie la demanda."
+     ],
+     "right": 1,
+     "why": "Un responsable y un criterio permiten actuar en el momento. Lo demás deja al equipo detenido."
+    },
+    {
+     "q": "Son las diez y acordaron revisar a las doce. ¿Qué haces?",
+     "o": [
+      "Llamo un momento para confirmar que todo esté en orden.",
+      "Escribo al grupo para que cada uno me diga cómo va.",
+      "Vuelvo antes para ver directamente cómo están trabajando.",
+      "Espero a las doce y pido que me cuenten con los datos."
+     ],
+     "right": 3,
+     "why": "Respetar la hora sostiene la autonomía. Los datos permiten revisar el resultado sin intervenir antes."
+    }
+   ],
+   "case": [],
+   "scenario": "",
+   "video": "v10",
+   "attachment": "",
+   "resource": "",
+   "sim": "",
+   "rev": "7c8d568ef486847436753762ceda4157",
+   "ideas": "0:07 Respeta la hora acordada\n0:13 Pide datos, no sensaciones\n0:22 Que explique primero",
+   "guides": [
+    {
+     "at": -1,
+     "hint": "Repasa «Delega con límites», en las tres ideas."
+    },
+    {
+     "at": -1,
+     "hint": "Repasa «Define quién decide», en las dos primeras ideas."
+    },
+    {
+     "at": -1,
+     "hint": "Repasa «Haz seguimiento sin intervenir», en la primera idea."
+    }
+   ],
+   "chapterTest": true,
+   "intro": false,
+   "finalCase": true,
+   "coverFile": "c10",
+   "week21": true,
+   "correctChoice": null,
+   "testScope": [
+    "687ebb7ca8351f4289b4bc349a094589",
+    "797b7f17ff6a7f204c867d6264d02553",
+    "8ce348190fb1af5b59aaeba501ad31ef"
+   ]
+  }
+ ],
+ "live": true,
+ "version": "1187f58f4529afef6ec5e3c2bf8efb8e",
+ "teacher": "Magin Viviano",
+ "bio": "Curso ficticio para evaluar DOV Learning",
+ "welcome": "Acompaña a Valeria, que pasó de recepcionista a jefa de recepción. Practica lo que hace falta para dirigir a quienes ayer eran tus compañeros.",
+ "objectives": "Organizar relevos que funcionen sin ti.\nCorregir en privado y cerrar con un acuerdo comprobable.\nDelegar con límites y una hora de revisión.",
+ "linkedin": "https://pe.linkedin.com/in/maginviviano",
+ "structured": true,
+ "portrait": "",
+ "edition": "cf0e7377a30e5847921ef2a8da3bc351"
+}
