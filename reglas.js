@@ -6,6 +6,9 @@ function crearAula(curso, D, opciones = {}) {
   const azar = opciones.azar || (lista => lista[Math.floor(Math.random() * lista.length)])
   const FINALES = {pass: 'Aprobado', neutral: 'Resultado parcial', fail: 'No aprobado'}
   const copia = x => JSON.parse(JSON.stringify(x))
+  // Nombre propio con mayúscula; si la persona ya combinó mayúsculas y minúsculas, se respeta.
+  const propio = n => n !== n.toLowerCase() && n !== n.toUpperCase() ? n : n.toLowerCase().split(' ')
+    .map((w, i) => i && ['de', 'del', 'la', 'las', 'los', 'y'].includes(w) ? w : w.replace(/(^|[-'’])(\p{L})/gu, (_, a, b) => a + b.toUpperCase())).join(' ')
   const exige = (ok, mensaje = 'Datos incorrectos.', codigo = 400) => {
     if (!ok) throw Object.assign(Error(mensaje), {codigo})
   }
@@ -210,7 +213,7 @@ function crearAula(curso, D, opciones = {}) {
 
   function atender(ruta, p) {
     if (ruta === '/login') {
-      const nombre = String(p.user ?? '').trim().replace(/\s+/g, ' ').slice(0, 60)
+      const nombre = propio(String(p.user ?? '').trim().replace(/\s+/g, ' ').slice(0, 60))
       exige(nombre, 'Escribe tu nombre.')
       datos = {alumno: nombre, avance: {}, certificado: null}
       opciones.guardar?.(datos)
@@ -224,7 +227,7 @@ function crearAula(curso, D, opciones = {}) {
     exige(datos.alumno, 'Escribe tu nombre para entrar.', 401)
     if (ruta === '/aula') {
       const ult = curso.items.map(l => [estado(l).studyAt ?? 0, l.id]).filter(x => x[0]).sort((a, b) => b[0] - a[0])[0]
-      return {...curso, issued: !!datos.certificado, admin: false, user: datos.alumno, account: 'demo', last: ult ? ult[1] : '',
+      return {...curso, issued: !!datos.certificado, admin: false, user: propio(datos.alumno), account: 'demo', last: ult ? ult[1] : '',
         items: curso.items.map(l => visible(l, estado(l)))}
     }
     if (ruta === '/ayuda') return {}
@@ -237,7 +240,7 @@ function crearAula(curso, D, opciones = {}) {
           issued: f.getFullYear() + '-' + dos(f.getMonth() + 1) + '-' + dos(f.getDate())}
         opciones.guardar?.(datos)
       }
-      return datos.certificado
+      return {...datos.certificado, name: propio(datos.certificado.name)}
     }
     const l = curso.items.find(x => x.id === p.id)
     exige(l && l.rev === p.rev, 'La lección cambió. Actualiza la página.', 409)
