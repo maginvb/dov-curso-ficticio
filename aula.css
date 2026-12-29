@@ -65,7 +65,7 @@ button,.btn {
 button:hover,.btn:hover {
   background:#f5f5f5}
 button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,.btn:focus-within {
-  outline:3px solid #1d71b8;
+  outline:3px solid #003e84;
   outline-offset:2px}
 svg {
   width:21px;
@@ -94,7 +94,7 @@ header {
   letter-spacing:-.7px;
   gap:8px}
 #brand b {
-  background:#1d71b8;
+  background:#003e84;
   color:white;
   padding:1px 7px;
   font-size:21px;
@@ -106,7 +106,7 @@ header {
   border:1px solid #003e84;
   color:#003e84}
 .primary {
-  background:#1d71b8;
+  background:#003e84;
   color:white}
 .primary:hover {
   background:#003e84}
@@ -152,7 +152,7 @@ aside .tiny {
   overflow:hidden}
 .track div {
   height:100%;
-  background:#1d71b8}
+  background:#003e84}
 details {
   border-top:1px solid #525252}
 summary {
@@ -185,11 +185,11 @@ details[open] summary svg {
   margin-top:3px}
 .lesson.active {
   background:#003e84;
-  border-color:#1d71b8}
+  border-color:#003e84}
 .lesson.active svg {
-  color:#1d71b8}
+  color:#003e84}
 .ok {
-  color:#1d71b8!important}
+  color:#003e84!important}
 section {
   min-width:0}
 #wrap {
@@ -287,7 +287,7 @@ nav button {
   padding:18px 4px 15px;
   color:#525252}
 nav button[aria-pressed=true] {
-  color:#1d71b8;
+  color:#003e84;
   border-bottom-color:currentColor}
 #panel {
   max-width:820px;
@@ -298,7 +298,7 @@ nav button[aria-pressed=true] {
 #panel .outline {
   margin-top:10px}
 .label {
-  color:#1d71b8;
+  color:#003e84;
   font-weight:600;
   font-size:14px;
   margin-bottom:8px}
@@ -605,9 +605,9 @@ dialog::backdrop {
 #story{margin-top:20px;max-width:740px}
 #story .row{flex-wrap:wrap}
 #story .prompt{font-size:1.1rem;color:#003e84;line-height:1.55}
-#story .option:has(input:checked){border-color:#1d71b8;background:#f5f5f5}
-#story input[type=radio]{accent-color:#1d71b8}
-.outcome{border-left:4px solid #1d71b8;padding:14px 18px;background:#f5f5f5;margin:14px 0 18px;border-radius:0 8px 8px 0}
+#story .option:has(input:checked){border-color:#003e84;background:#f5f5f5}
+#story input[type=radio]{accent-color:#003e84}
+.outcome{border-left:4px solid #003e84;padding:14px 18px;background:#f5f5f5;margin:14px 0 18px;border-radius:0 8px 8px 0}
 .outcome p{margin:5px 0 0}
 .route{border-top:1px solid #dedede;margin-top:15px}
 .route textarea{min-height:62px}
@@ -619,7 +619,7 @@ dialog::backdrop {
 
 /* El mismo orden de acciones en escritorio y móvil. */
 #brand b,.wordmark b{display:inline-flex;align-items:center;gap:5px;background:#003e84;color:white;border-radius:6px;padding:1px 8px;letter-spacing:-.5px}
-#brand b:before,.wordmark b:before{content:"";border-left:9px solid #1d71b8;border-top:6px solid transparent;border-bottom:6px solid transparent}
+#brand b:before,.wordmark b:before{content:"";border-left:9px solid #003e84;border-top:6px solid transparent;border-bottom:6px solid transparent}
 .wordmark{font-size:21px;color:#003e84;letter-spacing:-.5px}
 #publication{background:#f5f5f5;color:#003e84;font-size:14px;font-weight:650;text-align:center;padding:6px 12px;border-bottom:1px solid #bcbcbc}
 #sideEnd,#courseEnd{background:#bcbcbc;color:#003e84;display:flex;margin:0 auto 18px;width:calc(100% - 36px)}
@@ -630,7 +630,7 @@ dialog::backdrop {
 #steps .ready span{background:#003e84;border-color:#003e84;color:white}
 #steps .ready{color:#003e84}
 #steps button[aria-pressed=true]{background:#fff;box-shadow:0 1px 5px #003e8424;color:#003e84}
-#steps button[aria-pressed=true]:not(.ready) span{background:#1d71b8;color:white;border-color:#1d71b8}
+#steps button[aria-pressed=true]:not(.ready) span{background:#003e84;color:white;border-color:#003e84}
 #steps button:hover{box-shadow:0 0 0 1px #003e84}
 #panel{scroll-margin-top:20px}
 #panel:focus,#steps:focus{outline:none}
@@ -648,7 +648,7 @@ dialog::backdrop {
 #decision legend{font-size:clamp(19px,2vw,23px);line-height:1.45;margin-bottom:14px;padding:0}
 #decision .option,#test .option{display:flex;align-items:baseline;gap:9px}
 .option input{flex-shrink:0;accent-color:#003e84}
-.option:has(input:checked){border-color:#1d71b8;background:#f5f5f5}
+.option:has(input:checked){border-color:#003e84;background:#f5f5f5}
 .option:hover{background:#f5f5f5}
 .journey,#story+.journey,.explain,#activity>details{border:1px solid #dedede;border-radius:12px;margin:16px 0}
 .journey summary,#activity>details summary{color:#003e84;padding:14px 18px}
@@ -704,7 +704,7 @@ dialog:has(.doc){width:min(760px,95vw)}
 @media(min-width:851px){
   aside{position:sticky;top:0;max-height:100dvh;overflow:auto}
 }
-#sideEnd:hover,#courseEnd:hover{background:#1d71b8}
+#sideEnd:hover,#courseEnd:hover{background:#003e84}
 main:not(.closed) .certAction{display:none}
 @media(max-width:850px){
   #courseEnd{position:sticky;top:0;z-index:1}
@@ -756,7 +756,7 @@ body:not(.student) .learner,.student #logout,.student aside .pad:has(#bcbcbc){di
 #rail{display:none}
 aside{background:#003e84}
 aside .track{background:#525252}
-#bar{background:#1d71b8}
+#bar{background:#003e84}
 aside .tiny{color:#dedede}
 aside h2{margin:0;font-size:18px;letter-spacing:-.4px}
 aside .pad{padding:18px 21px 22px}
@@ -767,14 +767,14 @@ aside details,.vs,#award{border-top:1px solid #003e84}
 .student aside summary{font-size:14px;min-height:64px;line-height:1.45;letter-spacing:-.18px;padding:15px 19px;gap:11px}
 .student aside details[open]{background:#003e84}
 .student aside details[open] summary,aside summary:hover{background:#003e84}
-aside summary b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid #1d71b8;color:#f5f5f5;font:600 13px "Work Sans",sans-serif}
+aside summary b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid #003e84;color:#f5f5f5;font:600 13px "Work Sans",sans-serif}
 aside summary .now{color:#003e84;background:#f5f5f5}
 aside summary .finished{border:none;background:#bcbcbc;color:#003e84}
 aside i{display:flex;color:#dedede}
 aside i svg,aside summary b svg{width:16px;height:16px}
 .student .lesson{font-size:15px;gap:12px;font-weight:500;line-height:1.36;padding:14px 20px;min-height:52px}
 .student .lesson>svg{width:19px;color:#dedede}
-.student .lesson.active{background:#003e84;color:white;font-weight:600;border-color:#1d71b8}
+.student .lesson.active{background:#003e84;color:white;font-weight:600;border-color:#003e84}
 .student .lesson small{font-size:13px;font-weight:400;color:#dedede}
 .dot{border:1px solid #bcbcbc;width:15px;height:15px;border-radius:50%}
 #award,.vs{display:flex;align-items:center;padding:20px 21px;gap:10px;font-weight:600;font-size:15px}
@@ -793,7 +793,7 @@ aside i svg,aside summary b svg{width:16px;height:16px}
 .student #lineTabs{display:flex;align-items:center;gap:10px;border-bottom:1px solid #dedede;margin-bottom:22px}
 .student #tabs{margin:0;border:0;gap:clamp(10px,2vw,32px);flex:1}
 .student #tabs button{font-size:16px;font-weight:500;color:#525252;padding:16px 0}
-.student #tabs button[aria-pressed=true]{color:#003e84;font-weight:600;border-color:#1d71b8}
+.student #tabs button[aria-pressed=true]{color:#003e84;font-weight:600;border-color:#003e84}
 #pin{color:#003e84;padding:10px;border-radius:8px}
 #pin[aria-pressed=true] svg{fill:#003e84}
 .student #panel{max-width:100%;padding:0}
@@ -801,7 +801,7 @@ aside i svg,aside summary b svg{width:16px;height:16px}
 .student #panel .label{font-size:15px;color:#525252;font-weight:500}
 .student #panel p{font-size:17px;color:#525252;max-width:78ch}
 .student #panel .primary,dialog .primary,.primary{background:#003e84;border-radius:9px}
-.student #panel .primary:hover,.primary:hover{background:#1d71b8}
+.student #panel .primary:hover,.primary:hover{background:#003e84}
 .student #panel .primary{padding:12px 20px;font-size:15px}
 .student .overview #steps{order:3;border-top:1px solid #dedede;margin-top:12px}
 .student #steps{background:white;gap:12px;padding:10px 0;max-width:none;border-radius:0;margin:0 0 14px;scroll-margin-top:76px}
@@ -900,7 +900,7 @@ aside i svg,aside summary b svg{width:16px;height:16px}
 
 
 /* DOV learning */
-:root{--dov:#003e84;--accent:#1d71b8;--tint:rgb(29 113 184/.08);--hair:#ddd}
+:root{--dov:#003e84;--accent:#003e84;--tint:rgb(0 62 132/.07);--hair:#ddd}
 body{color:#262626}h1,h2,h3,a{color:var(--dov)}
 #brand,.wordmark{display:inline-flex;align-items:center;justify-content:center;gap:12px;flex:none}
 #brand img,.wordmark img{display:block;width:92px;height:auto;margin:0;flex:none}
@@ -1345,4 +1345,78 @@ body:has(#week21[open]){overflow:hidden}
 #support #myKey{display:none}
 #gate .aviso{margin:0;color:#4a617c}
 .hoja{display:block;width:100%;max-width:520px;margin:12px auto;border:1px solid #d5e0ec;border-radius:8px}
-.muestra{display:inline-block;margin:0;padding:6px 12px;border:1.5px solid #1d71b8;border-radius:6px;color:#003e84;font-weight:600}
+.muestra{display:inline-block;margin:0;padding:6px 12px;border:1.5px solid #003e84;border-radius:6px;color:#003e84;font-weight:600}
+
+/* Inicio con cursos y página del curso. */
+.student #hub .hello29{font-size:15px;margin:0;color:#4a5b70;font-weight:400}
+.student #hub[data-view=home] h1,.student #hub[data-view=classes] h1{font-size:24px;letter-spacing:0;margin:2px 0 18px}
+.student #hub[data-view=classes] h1{margin-bottom:2px}
+#hub .cuenta30{color:#4a5b70;font-size:15px;margin:0 0 18px}
+#hub .volver30{border:0;background:none;padding:0;min-height:44px;margin:-14px 0 0;color:#003e84;font-size:15px;font-weight:600}
+.arte30{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px}
+.gran30{display:grid;grid-template-columns:150px minmax(0,1fr);gap:40px;align-items:center;padding:24px 28px;border:1px solid #e3e9f0;border-radius:17px}
+.gran30>div{max-width:600px}.gran30 small{color:#4a5b70;font-size:15px}
+.student #hub .gran30 h2{font-size:32px;line-height:1.2;margin:4px 0 14px}
+.gran30.chica30{grid-template-columns:104px minmax(0,1fr);gap:28px;padding:16px 20px}.chica30 .arte30{aspect-ratio:9/14}
+.student #hub .chica30 h2{font-size:26px;margin:2px 0 8px}
+.gran30 .meter29{margin-bottom:16px}
+#hub .meter29 strong{font-size:15px}
+.student #hub .sec30{font-size:19px;margin:32px 0 14px}
+.cursos30{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.cursos30>div{display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:center;border:1px solid #eef2f6;background:#f7f9fb;border-radius:17px;padding:14px}
+.cursos30 .arte30{border-radius:11px}.cursos30 h3{font-size:19px;line-height:1.25;color:#003e84;margin:0 0 6px}.cursos30 p{margin:0;font-size:14px;color:#4a5b70}
+.caps30{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.caps30 section{border:1px solid #e3e9f0;border-radius:17px;padding:18px 10px 8px}
+.caps30 h3{margin:0 10px 8px;font-size:18px;color:#003e84}.caps30 h3 small{display:block;font:400 14px 'Work Sans',sans-serif;color:#4a5b70}
+.caps30 ul{list-style:none;margin:0;padding:0}.caps30 li{margin:0;border-top:1px solid #edf1f5}
+#hub .fila30{display:flex;gap:10px;align-items:baseline;width:100%;min-height:46px;padding:12px 10px;border:0;border-radius:8px;background:none;color:#22364d;font-size:15px;font-weight:400;text-align:left;line-height:1.4}
+#hub .fila30:hover{background:#f3f7fb}
+.fila30 b{width:16px;flex:none;color:#003e84;font-weight:600}.fila30 span{flex:1}.fila30 i{font-style:normal;font-size:14px;color:#4a5b70;white-space:nowrap}
+#hub .fila30.ya30{background:#e6f1fb;font-weight:600}
+#hub .suelta30{border:1px solid #e3e9f0;border-radius:17px;padding:14px 20px;margin:0 0 22px}#hub .caps30+.suelta30{margin:22px 0 0}
+#hub .about29{margin-top:36px}
+
+/* Correcciones de las demás pantallas. */
+#hub .chapter29{border-color:#e3e9f0}#hub .chapter29 summary{border-color:#e3e9f0}
+#hub .videoCount291{white-space:nowrap;font-weight:400;font-size:14px;color:#4a5b70}#list .videoCount291{font-weight:400;white-space:nowrap}
+#hub .file29{display:flex;width:100%;max-width:620px;justify-content:flex-start;text-align:left;border:1px solid #e3e9f0;border-radius:14px;padding:14px 16px;margin:0 0 10px;min-height:64px;background:white}
+#hub .file29 span{flex:1;text-align:left}#hub .file29 small{text-align:left;color:#4a5b70;font-size:14px}
+#panel #test fieldset{padding:16px}#panel #test legend{float:left;width:100%;padding:0 0 12px;margin:0}#panel #test legend+*{clear:both}
+.res30{background:#edf4fb;border-radius:14px;padding:18px;margin:10px 0 20px}.res30 b{display:block;font:600 21px/1.3 Poppins,sans-serif;color:#003e84;margin-bottom:4px}
+.student #panel .rep30{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;text-align:left;background:none;border:0;border-top:1px solid #dde5ee;border-radius:0;padding:12px 2px;color:#22364d;font-weight:400}
+.rep30 span{flex:1}.rep30 strong{display:block;color:#003e84}.rep30 svg{width:18px;color:#003e84}
+#modal .cuenta31{display:flex;width:100%;min-height:52px;margin:0;padding:0 2px;border:0;border-top:1px solid #e3e9f0;border-radius:0;background:none;justify-content:flex-start;text-align:left;color:#003e84}
+#modal .cuenta31.danger{color:#a4282b}
+.student #steps:not(:has(:nth-child(2))){display:none}
+#modal #quit,#dismissInfo{min-width:44px;min-height:44px}
+#help,#privacy,#findLesson,#menu,#gate .primary{min-height:44px}#closeList{min-width:44px;min-height:44px}
+.student .vs small{font-size:13px}
+.student #steps span{font-size:14px}
+@media(max-width:850px){
+.student #wrap.vertical28:not(.immersive) #classTitle28{display:none}
+.student #dock button{font-size:14px}
+.student .short29 button,.student .meter29,.student #hub small,.student #hub .meter29 strong{font-size:14px}
+.student #steps button{font-size:14px}
+.gran30,.gran30.chica30{grid-template-columns:104px minmax(0,1fr);gap:16px;padding:14px}.student #hub .gran30 h2{font-size:21px;margin:2px 0 8px}
+.gran30 .primary{width:100%;padding:10px 8px;font-size:15px;min-height:46px}
+.student #hub .sec30{margin:22px 0 10px}
+.cursos30,.caps30{grid-template-columns:1fr;gap:12px}.cursos30>div{grid-template-columns:72px 1fr;padding:10px}.cursos30 .arte30{aspect-ratio:9/13}.cursos30 h3{font-size:17px;margin:0 0 4px}
+#hub .suelta30{margin-bottom:12px}
+.student #wrap.vertical28:not(.immersive) #stage{width:100%;max-width:none;height:min(56dvh,480px);min-height:0;max-height:none;margin:0;aspect-ratio:auto;background:#0b2f5c}
+.student #wrap.vertical28:not(.immersive) #stage #art{display:none}
+.student #wrap.vertical28:not(.immersive) #stage video{width:100%;height:100%;min-height:0;max-height:none;object-fit:contain;background:#0b2f5c}
+}
+.student #hub .caps30 h3{margin:0 10px 10px}
+.gran30>div{max-width:none}.gran30 .meter29{max-width:600px}
+.student #hub .gran30 .meter29{margin-bottom:12px;row-gap:8px}.student #hub .gran30 .primary{margin-top:0}
+#modal:not(:has(#save)) footer{display:none}
+#modal #siBorrar{color:#a4282b}
+@media(max-width:850px){.student #hub .gran30 .primary{padding:10px 6px;gap:6px;white-space:nowrap;font-size:15px}}
+
+/* Un solo azul: el marino de DOV. Sobre fondo marino, lo activo se aclara. */
+button.primary:hover,.student #panel .primary:hover,dialog .primary:hover,.primary:hover{background:#002a5c}
+.student #index .unit29:has(.active),.student #index button:hover,.student #index summary:hover,.student #index .active,.student .tools button:hover,.student .tools select:hover{background:#002a5c}
+.student #index .unit29:has(.active) .active,.student #index .unit29:has(.active) button:hover{background:none}
+aside :focus-visible,.tools :focus-visible{outline-color:white!important}
+dialog::backdrop,.student dialog::backdrop{background:rgb(20 26 34/.62)!important}
+.student #veil{background:rgb(20 26 34/.62)!important}

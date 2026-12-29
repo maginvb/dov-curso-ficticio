@@ -99,11 +99,11 @@ Object.assign(paths,{
  folder:'M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11H2ZM2 10h20',bag:'M3 7h18v13H3ZM8 7V4h8v3M3 11q9 5 18 0M12 12v3',
  seal:'M12 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14ZM8 16l-1 6 5-2 5 2-1-6M9 10l2 2 4-4',
  lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3M12 14v3',tick:'M4 12l5 5 11-11',split:'M3 4h18v16H3ZM12 4v16M6 8h3M15 8h3',
- downfile:'M5 16v4h14v-4M12 3v12M7 10l5 5 5-5'
+ hoja30:'M6 3h8l4 4v14H6ZM14 3v4h4M9 12h6M9 16h6',downfile:'M5 16v4h14v-4M12 3v12M7 10l5 5 5-5'
 })
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>',escapeHtml=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 document.querySelectorAll('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.i)))
-for(let i=0;i<30;i++)$('art').innerHTML+='<path stroke="#1d71b8" opacity=".13" stroke-width="1.4" d="M-40 '+(175+i*11)+' C260 '+(240+i*15)+' 240 '+(690+i*5)+' 630 '+(480+i*8)+' S880 '+(20+i*12)+' 1100 '+(50+i*8)+'"/>'
+for(let i=0;i<30;i++)$('art').innerHTML+='<path stroke="#003e84" opacity=".13" stroke-width="1.4" d="M-40 '+(175+i*11)+' C260 '+(240+i*15)+' 240 '+(690+i*5)+' 630 '+(480+i*8)+' S880 '+(20+i*12)+' 1100 '+(50+i*8)+'"/>'
 let toastTimeout;
 function notifyUser(t){
   const note=$('toast')
@@ -166,8 +166,8 @@ function lessonCount(count,total,completed=false){
 }
 function side(){
   $('topTitle').textContent=course.name
-  const n=course.items.filter(done).length,N=course.items.length,complete=n===N
-  $('counter').textContent=course.admin?'Vista del instructor':complete?'Curso completado':lessonCount(n,N)
+  const n=course.items.filter(videoReady).length,N=course.items.length,complete=course.items.every(done)
+  $('counter').textContent=course.admin?'Vista del instructor':complete?'Curso completado':lessonCount(n,N)+(n===1?' vista':' vistas')
   $('percent').textContent=course.admin?'':Math.floor(100*n/N)+'%'
   $('mob').textContent=course.admin?'':$('percent').textContent
   $('bar').parentElement.hidden=!!course.admin
@@ -278,9 +278,15 @@ $('award').onclick=award
 $('myProgress').onclick=()=>page('progress')
 $('findLesson').onclick=()=>browse('search')
 $('account').onclick=()=>{
-  modal(course.user,btn('savedList','Lecciones guardadas')+btn('policy','Privacidad')+btn('signOut','Empezar de nuevo','danger'))
+  modal(course.user,btn('savedList','Lecciones guardadas','cuenta31')+btn('policy','Privacidad','cuenta31')+btn('signOut','Borrar mi avance y empezar de nuevo','cuenta31 danger'))
   $('savedList').onclick=()=>page('library')
-  for(const [from,to] of [['policy','privacy'],['signOut','logout']])$(from).onclick=()=>{dialogBox.close();$(to).click()}
+  $('policy').onclick=()=>{dialogBox.close();$('privacy').click()}
+  $('signOut').onclick=()=>{
+    modal('¿Borrar tu avance?','<p>Perderás las lecciones vistas, los tests, el simulador y el certificado de muestra. No se puede deshacer.</p><div class="actions">'+btn('noBorrar','Conservar mi avance','primary')+btn('siBorrar','Sí, borrar todo','danger')+'</div>')
+    $('noBorrar').onclick=()=>dialogBox.close()
+    $('siBorrar').onclick=()=>{dialogBox.close();$('logout').click()}
+    $('noBorrar').focus()
+  }
 }
 for(const [id,k,t,fn] of [
   ['railHome','home','Inicio del curso',()=>page('home')],
@@ -568,7 +574,7 @@ $('quickHelp').onclick=$('help').onclick=()=>showInfo(false)
 async function showInfo(privacy,lesson){
   videoPlayer.pause()
   $('infoTitle').textContent=privacy?'Privacidad':'¿Necesitas ayuda?'
-  $('infoText').innerHTML=(privacy?['Esta demostración no envía datos. Tu nombre, tu avance y tus respuestas quedan en este navegador.','Para borrarlos, abre tu cuenta y pulsa Empezar de nuevo.']:
+  $('infoText').innerHTML=(privacy?['Esta demostración no envía datos. Tu nombre, tu avance y tus respuestas quedan en este navegador.','Para borrarlos, abre tu cuenta y elige Borrar mi avance y empezar de nuevo.']:
     ['En el aula real, desde aquí el alumno avisa al instructor con la lección y el motivo.','En esta demostración el aviso no se envía.']).map(t=>'<p>'+t+'</p>').join('')
   if(!info.open)info.showModal()
 }
@@ -677,7 +683,7 @@ function guide(){
   $('steps').innerHTML=steps.map(([k,name,ok],i)=>
     '<button type="button" data-view="'+k+'" class="'+(ok?'ready':'')+'" aria-pressed="'+
     (k===tab||(k===0&&[1,3].includes(tab)))+'" aria-label="'+name+' · '+(k===0?'Video':k===2?'Test':'Simulador')+(ok?' completado':' pendiente')+'">'+
-    '<span aria-hidden="true">'+(ok?'✓':i+1)+'</span>'+name+(k===0&&tab===0&&!ok&&l.percent?' · '+l.percent+' %':'')+'</button>').join('')
+    '<span aria-hidden="true">'+(ok?'✓':i+1)+'</span>'+name+'</button>').join('')
   if(focused)$('steps').querySelector('[data-view="'+focused+'"]')?.focus({preventScroll:true})
   for(const b of $('steps').children)b.onclick=()=>{
     const k=+b.dataset.view
@@ -754,7 +760,8 @@ function panel(){
   cert()
   if(!course.admin&&tab===2&&l.chapterTest){
     p.querySelector('h1').textContent=l.chapter
-    p.firstElementChild.textContent='Cierre del capítulo'
+    p.firstElementChild.textContent='Test del capítulo '+(chapters29().filter(g=>!course.items[g.ids[0]].intro).findIndex(g=>g.ids.includes(course.at))+1)
+    $('activity').querySelector('h2')?.classList.add('sr')
   }
   if(!course.admin&&tab===4&&l.finalCase){
     p.querySelector('h1').textContent='Simulador final'
@@ -834,7 +841,7 @@ function refreshActions(){
     }
     const left=l.maxTries-l.tries
     if(left<=0)$('feedback').textContent='Sin intentos disponibles. Pide otro intento a tu instructor.'
-    const title=left<=0?'Practicar sin nota':l.tries?'Volver a intentar · '+left+' disponible'+(left===1?'':'s'):l.chapterTest?'Resolver test del capítulo':'Resolver cuestionario'
+    const title=left<=0?'Practicar sin nota':l.tries?'Volver a intentar':l.chapterTest?'Resolver test del capítulo':'Resolver cuestionario'
     action(title,()=>{
       l.rehearsing=left<=0
       l.answering=true
@@ -877,10 +884,11 @@ function refreshActions(){
 function renderQuiz(l,a){
   if(!l.quiz.length){a.innerHTML='<p>Esta lección no requiere cuestionario.</p>';return}
   const practice=!!l.rehearsing
-  const goal=l.quizMin?'Nota mínima '+l.quizMin+' %':l.quiz.length===3?'Apruebas con 2 de 3 aciertos':'Nota mínima 70 %'
-  a.innerHTML='<h2>'+(l.chapterTest?'Test del capítulo':'Cuestionario')+'</h2><p class="tiny">'+goal+' · '+(course.admin?'Vista de prueba':'Intentos '+l.tries+' de '+l.maxTries)+'</p>'
-  if(l.score!=null)a.innerHTML+='<div class="outcome"><b>'+(l.passed?'Aprobado':'Aún sin aprobar')+' · '+l.score+' %</b> · Primera nota '+l.firstQuiz+' %'+
-    (l.passed&&l.story&&!l.casePassed&&!l.story.waiting?'<p>Te falta aprobar el simulador.</p>':'')+'</div>'
+  const quedan=l.maxTries-l.tries,total=l.quiz.length,aciertos=Math.round(l.score*total/100)
+  a.innerHTML='<h2>Test del capítulo</h2>'
+  if(l.score==null||l.answering&&!l.passed&&!practice)a.innerHTML+='<p class="tiny">'+total+' preguntas · Apruebas con 2 aciertos · '+(l.tries?quedan===1?'Te queda 1 intento':'Te quedan '+quedan+' intentos':'Tienes '+l.maxTries+' intentos')+'</p>'
+  else a.innerHTML+='<div class="res30"><b>'+(l.passed?'Aprobado. ':'')+'Acertaste '+aciertos+' de '+total+'</b>'+
+    (l.passed?(l.story&&!l.casePassed?'Te falta aprobar el simulador final.':'Ya puedes seguir con el curso.'):'Necesitas 2 para aprobar. '+(quedan>1?'Te quedan '+quedan+' intentos.':quedan===1?'Te queda 1 intento.':'Ya usaste tus '+l.maxTries+' intentos.'))+'</div>'
   if(l.practiceScore!=null)a.innerHTML+='<p>Ensayo sin nota · '+l.practiceScore+' %</p>'
   const editing=course.admin||l.answering||(!l.passed&&l.tries===0)
   if(!editing){
@@ -1766,7 +1774,7 @@ $('closeSheet').onclick=closeSheet
 videoPlayer.addEventListener('play',closeSheetIfOpen)
 function closeSheetIfOpen(){if($('wrap').classList.contains('sheet28'))closeSheet()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialogBox.open&&!$('info').open)closeSheetIfOpen()})
-const sections={home:['home','Inicio'],classes:['list','Lecciones'],library:['bookmark','Mis recursos'],progress:['chart','Mi avance'],certs:['seal','Mi certificado']}
+const sections={home:['home','Inicio'],classes:['list','Mis cursos'],library:['bookmark','Mis recursos'],progress:['chart','Mi avance'],certs:['seal','Mis certificados']}
 const hub=$('hub')
 $('brand').insertAdjacentHTML('beforebegin','<button id="backHome" class="learner" aria-label="Inicio">'+icon('home')+'</button>')
 $('backHome').onclick=()=>page('home')
@@ -1797,7 +1805,7 @@ function continueLabel(){
   if(!l)return course.issued?'Ver mi certificado':'Obtener certificado'
   if(pendingStep(l)===2)return l.tries>=l.maxTries?'Revisar intentos':l.chapterTest?'Ir al test del capítulo':'Ir al cuestionario'
   if(pendingStep(l)===4)return l.finalCase?'Ir al simulador final':'Ir al simulador'
-  return l.pos>0&&l.pos<l.duration-.4?'Continuar en '+time(l.pos):'Empezar lección '+(i+1)
+  return (l.pos>0&&l.pos<l.duration-.4||i>0?'Continuar lección ':'Empezar lección ')+(i+1)
 }
 function validCover(src){return !!src&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+=*$/.test(src)}
 function coverUrl(l){
@@ -1868,7 +1876,8 @@ function wire29(root){
 }
 function chapterLabel291(name,ids){
   const n=ids.filter(i=>videoReady(course.items[i])).length
-  return '<span class="chapterName291">'+esc(name)+'</span><span class="videoCount291" aria-label="'+n+' de '+ids.length+' videos vistos">'+n+'/'+ids.length+'</span>'
+  const test=ids.some(i=>course.items[i].quiz.length&&!course.items[i].passed)
+  return '<span class="chapterName291">'+esc(name)+'</span><span class="videoCount291">'+(n<ids.length?n+' de '+ids.length:test?'Falta el test':'Completo')+'</span>'
 }
 function studentSide(){
   const list=$('list'),open=new Set([...list.querySelectorAll('details[open]')].map(d=>d.dataset.ch))
@@ -1879,7 +1888,7 @@ function studentSide(){
 function attachmentLink29(l,index){
   if(!l.attachment)return ''
   const detail=Number.isInteger(index)?'<small>Lección '+(index+1)+' · '+esc(l.name)+'</small>':''
-  return '<button type="button" class="file29" data-hoja="'+esc(l.id)+'">'+icon('downfile')+'<span>Ver '+esc((l.resource||'recurso').replace(/\.pdf$/,''))+detail+'</span></button>'
+  return '<button type="button" class="file29" data-hoja="'+esc(l.id)+'">'+icon('hoja30')+'<span>'+(detail?'':'Ver ')+esc((l.resource||'recurso').replace(/\.pdf$/,''))+detail+'</span></button>'
 }
 function about29(){
   const profile=course.linkedin||''
@@ -1897,39 +1906,58 @@ function about29(){
     ${follow?'<a class="outline follow29" target="_blank" rel="noopener noreferrer" href="'+esc(profile)+'">Perfil en LinkedIn</a>':''}</div>
     ${'<button class="outline requirements29">'+icon('seal')+' Ver requisitos del certificado</button>'}</div>`
 }
+const arte30=n=>'<img class="arte30" alt="" src="archivo/'+n+'.svg">'
+function resumen30(final){
+  const c=chapters29().filter(g=>!course.items[g.ids[0]].intro).length
+  return c+' capítulos · '+course.items.length+' lecciones'+(final&&course.items.some(l=>l.finalCase)?' · 1 simulador final':'')
+}
+// Lista del curso: lo hecho, lo que toca y lo que falta.
+function temario30(at,paso){
+  const fila=(i,k,ok,t,nota,clase='')=>{
+    const ya=i===at&&k===paso
+    return '<button class="fila30'+(ya?' ya30':'')+clase+'" data-go="'+i+'" data-k="'+k+'"'+(ya?' aria-current="step"':'')+'><b aria-hidden="true">'+(ok?'✓':ya?'▶':'○')+
+      '</b><span>'+(ok?'<span class="sr">Hecho. </span>':'')+t+'</span><i>'+nota+'</i></button>'
+  }
+  const leccion=(i,c)=>{const l=course.items[i];return fila(i,0,videoReady(l),(i+1)+'. '+esc(l.name),time(l.duration),c)}
+  const test=i=>{const l=course.items[i];return fila(i,2,l.passed,'Test',l.passed?'Aprobado':l.tries?(l.tries<l.maxTries?'Quedan '+(l.maxTries-l.tries):'Sin intentos'):l.quiz.length+' preguntas')}
+  let n=0
+  const intro=[],caps=[]
+  for(const {name,ids} of chapters29()){
+    if(course.items[ids[0]].intro){intro.push(...ids.map(i=>leccion(i,' suelta30')));continue}
+    caps.push('<section><h3><small>Capítulo '+(++n)+'</small>'+esc(name)+'</h3><ul>'+ids.map(i=>'<li>'+leccion(i)+'</li>'+(course.items[i].quiz.length?'<li>'+test(i)+'</li>':'')).join('')+'</ul></section>')
+  }
+  const u=course.items.length-1,f=course.items[u]
+  return intro.join('')+'<div class="caps30">'+caps.join('')+'</div>'+(f.finalCase&&f.story?fila(u,4,f.casePassed,'<strong>Simulador final</strong> · Tu primera semana como jefe',f.casePassed?'Aprobado':'6 decisiones',' suelta30'):'')
+}
 function page(view,keepScroll=false){
   if(drawer())toggle(false)
   if(dialogBox.open)dialogBox.close()
   $('wrap').classList.remove('sheet28')
-  if(view==='classes'&&innerWidth>850){
-    if(!hub.hidden&&done(currentLesson())&&goal()>=0)visit(goal())
-    showClass();toggle(true);window.scrollTo(0,0);return
-  }
   videoPlayer.pause()
   main.hidden=true;hub.hidden=false;markNav(view)
   hub.dataset.view=view
-  const list=course.items,total=list.length,num=list.filter(done).length,i=goal(),l=list[i<0?course.at:i]
-  const complete=num===total,chapters=chapters29()
+  const list=course.items,total=list.length,num=list.filter(videoReady).length,i=goal(),l=list[i<0?course.at:i]
+  const complete=list.every(done),chapters=chapters29()
   const cta=btn('resume28',(complete?(course.issued?'Ver mi certificado':'Dar mi opinión y obtener certificado'):continueLabel())+' '+icon('arrow'),'primary')
-  const summary=`<div class="meter29"><strong>${lessonCount(num,total,true)}</strong><span>${Math.floor(num*100/total)} %</span>${bar(num,total)}</div>`
-  const shortcuts=`<div class="short29">${btn('myLibrary29',icon('bookmark')+' Mis recursos')+btn('myCert29',icon('seal')+' Mi certificado')}</div>`
+  const summary=`<div class="meter29"><strong>${lessonCount(num,total)+(num===1?' vista':' vistas')}</strong>${bar(num,total)}</div>`
+  const shortcuts=`<div class="short29">${btn('myLibrary29',icon('bookmark')+' Mis recursos')+btn('myCert29',icon('seal')+' Mis certificados')}</div>`
   const outline=chapters.map(({name,ids})=>`<details class="chapter29" ${ids.includes(i)||view==='classes'?'open':''}><summary>${chapterLabel291(name,ids)}</summary>${rows29(ids)}</details>`).join('')+finalRow291()
   let html='<h1>'+sections[view][1]+'</h1>'
   if(view==='home'){
     const first=esc(course.user.trim().split(/\s+/)[0])
-    const next=list.map((_,j)=>j).filter(j=>i>=0&&j>i&&!done(list[j])).slice(0,5)
-    html=`<p class="hello29">¡Hola, ${first}!</p><h1>${esc(course.name)}</h1>
-    <p class="method291">Aprende <span aria-hidden="true">→</span> Practica <span aria-hidden="true">→</span> Decide</p>
-    <div class="hero29">${cover(l,list.indexOf(l))}<div>
-    <small>${complete?'Curso completado':esc(l.chapter)+' · Lección '+(i+1)+' de '+total}</small>
-    <h2>${complete?'¡Aprobaste el curso!':pendingStep(l)===4&&l.finalCase?'Simulador final':pendingStep(l)===2&&l.chapterTest?'Test del capítulo':esc(l.name)}</h2>
-    ${summary}${cta}</div></div>${shortcuts}
-    ${next.length?'<h2>Próximas lecciones</h2><div class="posters">'+next.map(j=>cover(list[j],j)).join('')+'</div>':''}${about29()}`
+    html=`<p class="hello29">¡Hola, ${first}!</p><h1>${complete?'Terminaste tu curso':num||l.pos?'Continúa tu curso':'Empieza tu curso'}</h1>
+    <div class="gran30">${arte30('a0')}<div><small>${resumen30()}</small><h2>${esc(course.name)}</h2>${summary}${cta}</div></div>${shortcuts}
+    <h2 class="sec30">Próximos cursos</h2><div class="cursos30">${['Reuniones que sí deciden','Feedback que se entiende','Tu tiempo como jefe'].map((t,n)=>'<div>'+arte30('p'+(n+1))+'<div><h3>'+t+'</h3><p>Próximamente</p></div></div>').join('')}</div>`
   }else if(view==='library'){
     const saved=list.map((l,j)=>l.saved?j:-1).filter(j=>j>=0)
     const files=list.map(attachmentLink29).join('')
-    html+='<h2>Lecciones guardadas</h2>'+(saved.length?rows29(saved,true):'<p>Usa el marcador de una lección para volver a ella desde aquí.</p>')+(files?'<h2>Materiales del curso</h2>'+files:'')+shortcuts
-  }else if(view==='classes')html+=outline
+    html+=(files?'<h2>Materiales del curso</h2>'+files:'')+'<h2>Lecciones guardadas</h2>'+(saved.length?rows29(saved,true):'<p>Aún no guardas lecciones. Toca el marcador de una lección para encontrarla aquí.</p>')+shortcuts
+  }else if(view==='classes'){
+    const paso=pendingStep(l),titulo=complete?'¡Aprobaste el curso!':paso===4?'Simulador final':paso===2?'Test del capítulo':esc(l.name)
+    html=`<button class="volver30" id="volver30">‹ Inicio</button><h1>${esc(course.name)}</h1><p class="cuenta30">${resumen30(true)}</p>
+    <div class="gran30 chica30">${arte30('a'+Math.max(0,list.indexOf(l)))}<div><small>${complete?'Curso completado':paso===4?'Tu primera semana como jefe':paso===2?esc(l.chapter):'Lección '+(i+1)+' · '+time(l.duration)}</small><h2>${titulo}</h2>${summary}${cta}</div></div>
+    <h2 class="sec30">Lecciones del curso</h2>${temario30(complete?-1:i,paso)}${about29()}`
+  }
   else if(view==='progress'){
     html+=summary+cta+shortcuts+'<h2>Por capítulo</h2>'+outline
   }else if(view==='certs'){
@@ -1949,6 +1977,7 @@ function page(view,keepScroll=false){
     const b=$(id)
     if(b){b.hidden=dest===view;b.onclick=()=>page(dest)}
   }
+  if($('volver30'))$('volver30').onclick=()=>page('home')
   const link=hub.querySelector('.requirements29')
   if(link)link.onclick=()=>page('certs')
   if(!keepScroll){hub.focus({preventScroll:true});window.scrollTo(0,0)}
@@ -1979,17 +2008,15 @@ function currentIdea(){
 function quizTools(l,a){
   if(course.admin||$('test')||l.practiceScore!=null||!l.tries||l.passed)return
   const more=l.tries<l.maxTries
-  a.insertAdjacentHTML('beforeend','<div class="hint"><b>'+icon('x')+(more?(l.maxTries-l.tries===1?' Te queda un intento.':' Te quedan '+(l.maxTries-l.tries)+' intentos.'):' Agotaste tus intentos evaluados.')+'</b></div>')
-  for(const [i,g] of (l.guides||[]).entries()){
-    if(!g.hint&&g.at<0)continue
-    const row=document.createElement('div');row.className='review28'
-    row.innerHTML=(l.quiz.length>1?'Pregunta '+(i+1)+' · ':'')+esc(g.hint)
-    if(g.at>=0){
-      const b=document.createElement('button');b.textContent='Repasar desde '+time(g.at)
-      b.onclick=()=>{l.revisiting=true;moveTo(0,false);jumpTo(g.at);videoPlayer.play().catch(()=>{})}
-      row.append(b)
-    }
-    a.append(row)
+  // No señala cuáles falló: eso se ve al aprobar o al terminar los intentos.
+  a.insertAdjacentHTML('beforeend','<h3>'+(more?'Repasa antes de volver a intentar':'Lecciones para repasar')+'</h3>'+(more?'<p>Verás cuáles fallaste cuando apruebes o uses tus '+l.maxTries+' intentos.</p>':''))
+  for(const g of l.guides||[]){
+    const m=(g.hint||'').match(/«(.+?)»,?\s*(.*)/),i=m?course.items.findIndex(v=>v.name===m[1]):-1
+    if(i<0)continue
+    const b=document.createElement('button');b.type='button';b.className='rep30'
+    b.innerHTML='<span><strong>'+esc(m[1])+'</strong>'+esc(m[2].charAt(0).toUpperCase()+m[2].slice(1))+'</span>'+icon('right')
+    b.onclick=()=>visit(i)
+    a.append(b)
   }
 }
 async function readCover(file){
