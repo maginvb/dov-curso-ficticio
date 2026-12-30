@@ -613,6 +613,8 @@ async function load(id,initial){
   restoreDrafts()
   document.body.classList.toggle('student',!c.admin)
   $('account').firstElementChild.textContent=c.user.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()
+  if(!$('nom30'))$('account').insertAdjacentHTML('beforeend','<b class="nom30" id="nom30"></b>')
+  $('nom30').textContent=c.user.trim().split(/\s+/)[0]
   $('myKey').hidden=!!c.admin
   for(let k of ['edit','add','change','pick'])$(k).hidden=!c.admin
   $('status').textContent=c.admin?(c.live?'Publicado · Visible para alumnos':c.pending?'Borrador · Tus alumnos siguen en la versión publicada':'Borrador · Solo administración'):''
