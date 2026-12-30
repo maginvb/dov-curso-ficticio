@@ -1654,3 +1654,29 @@ header :focus-visible{outline-color:white}
 /* El buscador empieza donde empieza el contenido, también dentro de una lección. */
 @media screen and (min-width:851px){.student header #findLesson{position:absolute;top:12px;margin:0!important;left:calc(196px + clamp(24px,3vw,44px))}}
 @media screen and (min-width:1101px){.student header #findLesson{left:calc(220px + clamp(24px,3vw,44px))}}
+
+/* La foto grande ocupa la misma columna que la primera tarjeta de abajo. */
+@media screen and (min-width:851px){
+.student #hub{--col18:calc((100% - 44px)/3)}
+.student #hub .gran30,.student #hub .gran30.chica30{grid-template-columns:var(--col18) minmax(0,1fr)}
+.student #hub .gran30 .arte30,.student #hub .gran30.chica30 .arte30{width:var(--col18)}
+}
+@media screen and (min-width:851px) and (max-width:1100px){.student #hub{--col18:calc((100% - 24px)/3)}}
+/* Lección: capítulos con avance, idea actual marcada y marcador junto al título. */
+@media screen{
+.student #list details summary{min-height:58px}.student #list summary>span:not(.sr){min-width:0;line-height:1.3}
+.student #list summary small{display:block;margin-top:2px;font:400 14px/1.3 'Work Sans',sans-serif;color:#4d4d4d}
+.student #index .active .pt10:not(.ok10){border:0;background:#003e84;width:24px;height:24px;margin:0 -1px}
+.active .pt10:not(.ok10)::before{content:"";margin-left:3px;border:5px solid transparent;border-left:8px solid white;border-right:0}
+.student #ideas28 button{width:100%;margin:0}.student #ideas28 .playing,.student #ideas28 .playing:hover{background:#e4eef8}
+.tit18{display:flex;align-items:flex-start;gap:12px}.tit18 h1{flex:1;min-width:0}
+.student #wrap .tit18 #guardar10{flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:10px;background:none}
+.student #wrap .tit18 #guardar10:hover{background:#e4eef8}.student #wrap .tit18 #guardar10:focus-visible{outline:3px solid #003e84;outline-offset:-3px}
+.tit18 #guardar10 svg{width:26px;height:26px}
+#activity>details#aprende18{border:1px solid #dedede;border-radius:12px;margin:18px 0 0;padding:0}
+#aprende18>summary{display:flex;align-items:center;min-height:52px;padding:0 16px;font:600 17px/1.3 Poppins,sans-serif;color:#17212e;cursor:pointer}
+#activity>details#aprende18>summary::before{content:none}
+#aprende18 summary svg{margin-left:auto;width:19px;height:19px;color:#003e84}#aprende18[open] summary svg{transform:rotate(180deg)}
+#aprende18 .obj10{margin:0 16px 14px}
+}
+@media screen and (max-width:850px){.student #wrap .tit18 #guardar10{margin:-8px -8px 0 0}}

@@ -164,7 +164,7 @@ function lessonCount(count,total,completed=false){
 function side(){
   $('topTitle').textContent=course.name
   const n=course.items.filter(videoReady).length,N=course.items.length,complete=course.items.every(done)
-  $('counter').textContent=course.admin?'Vista del instructor':complete?'Curso completado':lessonCount(n,N)+(n===1?' vista':' vistas')
+  $('counter').textContent=course.admin?'Vista del instructor':complete?'Curso completado':lessonCount(n,N)+' vistas'
   $('percent').textContent=course.admin?'':Math.floor(100*n/N)+'%'
   $('mob').textContent=course.admin?'':$('percent').textContent
   $('bar').parentElement.hidden=!!course.admin
@@ -754,7 +754,7 @@ function panel(){
     const meta=$('viewed')
     p.firstElementChild.textContent='Lección '+(course.at+1)+' de '+course.items.length
     $('activity').querySelector('.required')?.remove()
-    if(l.intro&&course.objectives)a.querySelector('h3').insertAdjacentHTML('beforebegin','<h3>Objetivos</h3><ul class="obj10">'+course.objectives.split('\n').filter(Boolean).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>')
+    if(l.intro&&course.objectives)a.querySelector('h3').insertAdjacentHTML('beforebegin','<ul class="obj10">'+course.objectives.split('\n').filter(Boolean).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>')
     meta.classList.add('sr')
   }
   refreshActions()
@@ -1907,7 +1907,7 @@ function about29(){
     ${follow?'<a class="outline follow29" target="_blank" rel="noopener noreferrer" href="'+esc(profile)+'">Perfil en LinkedIn</a>':''}</div>
     ${'<button class="outline requirements29">'+icon('seal')+' Ver requisitos del certificado</button>'}</div>`
 }
-const arte30=n=>'<img class="arte30" alt="" src="archivo/f'+n+'.jpg?v=19c2647f2f">'
+const arte30=n=>'<img class="arte30" alt="" src="archivo/f'+n+'.jpg?v=77ea0c2cfe">'
 // «Curso ficticio» va como etiqueta, fuera del título.
 function titulo30(){const [t,e]=course.name.split(' · ');return esc(t)+(e?' <span class="et30">'+esc(e)+'</span>':'')}
 function resumen30(final){
@@ -1942,7 +1942,7 @@ function page(view,keepScroll=false){
   const list=course.items,total=list.length,num=list.filter(videoReady).length,i=goal(),l=list[i<0?course.at:i]
   const complete=list.every(done),chapters=chapters29()
   const cta=btn('resume28',(complete?(course.issued?'Ver mi certificado':'Dar mi opinión y obtener certificado'):continueLabel())+' '+icon('arrow'),'primary')
-  const summary=`<div class="meter29"><strong>${lessonCount(num,total)+(num===1?' vista':' vistas')}</strong><strong class="pct15">${Math.round(num/total*100)} %</strong>${bar(num,total)}</div>`
+  const summary=`<div class="meter29"><strong>${lessonCount(num,total)+' vistas'}</strong><strong class="pct15">${Math.round(num/total*100)} %</strong>${bar(num,total)}</div>`
   const shortcuts=`<div class="short29">${btn('myLibrary29',icon('bookmark')+' Mis recursos')+btn('myCert29',icon('seal')+' Mis certificados')}</div>`
   const outline=chapters.map(({name,ids})=>`<details class="chapter29" ${ids.includes(i)||view==='classes'?'open':''}><summary>${chapterLabel291(name,ids)}</summary>${rows29(ids)}</details>`).join('')+finalRow291()
   let html='<h1>'+sections[view][1]+'</h1>'
@@ -2113,9 +2113,11 @@ function lista10(){
   capitulo10=course.at
   const fila=(i,k,ok,t,nota,extra='')=>'<div class="unit29"><button class="lesson" data-go="'+i+'" data-k="'+k+'">'+punto10(ok)+'<span>'+(ok?'<span class="sr">Hecho. </span>':'')+esc(t)+extra+'</span><em>'+nota+'</em></button></div>'
   const u=course.items.length-1,f=course.items[u],listo=finalReady(f)
+  let num=0
   list.innerHTML=chapters29().map(({name,ids},n)=>{
+    const cap=!course.items[ids[0]].intro,vistas=ids.filter(i=>videoReady(course.items[i])).length
     const ok=ids.every(i=>videoReady(course.items[i])&&(!course.items[i].quiz.length||course.items[i].passed))
-    return '<details data-ch="'+n+'" '+(ids.includes(course.at)||abiertos.has(String(n))?'open':'')+'><summary>'+(ok?punto10(true)+'<span class="sr">Completo. </span>':'')+'<span>'+esc(name)+'</span><i>'+icon('down')+'</i></summary>'+
+    return '<details data-ch="'+n+'" '+(ids.includes(course.at)||abiertos.has(String(n))?'open':'')+'><summary>'+(ok?punto10(true)+'<span class="sr">Completo. </span>':'')+'<span>'+(cap?++num+'. ':'')+esc(name)+(cap?'<small>'+vistas+' de '+ids.length+(ids.length===1?' lección':' lecciones')+'</small>':'')+'</span><i>'+icon('down')+'</i></summary>'+
       ids.map(i=>{const l=course.items[i];return fila(i,0,videoReady(l),l.name,time(l.duration),'<small class="sr" data-stamp="'+i+'">'+esc(stamp(l))+'</small>')+
         (l.quiz.length?fila(i,2,l.passed,'Test del capítulo',l.passed?'Aprobado':l.tries?(l.tries<l.maxTries?'Quedan '+(l.maxTries-l.tries):'Sin intentos'):l.quiz.length+' preguntas'):'')}).join('')+'</details>'
   }).join('')+(f.finalCase&&f.story?'<div class="unit29 fin10"><button class="lesson" data-go="'+u+'" data-k="4">'+(f.casePassed?punto10(true):icon(listo?'bag':'lock'))+'<span>Simulador final</span><em>'+(f.casePassed?'Aprobado':listo?'Disponible':'')+'</em></button></div>':'')
@@ -2126,16 +2128,32 @@ function lista10(){
 // Debajo de las ideas: qué sigue y guardar.
 function guardar10(){
   const b=$('guardar10'),s=currentLesson().saved
-  if(b){b.innerHTML=icon('bookmark')+(s?'Guardada':'Guardar');b.setAttribute('aria-pressed',String(!!s))}
+  if(b)b.setAttribute('aria-pressed',String(!!s))
 }
 new MutationObserver(()=>{if(course&&!course.admin)guardar10()}).observe($('pin'),{attributes:true,attributeFilter:['aria-pressed']})
 function acciones10(){
   if(course.admin||tab!==0)return
-  const b=document.createElement('button')
-  b.type='button';b.id='guardar10';b.className='outline';b.onclick=()=>$('pin').click()
-  $('actions').append(b)
+  if(!$('guardar10')){
+    const h=$('panel').querySelector('h1'),fila=document.createElement('div'),b=document.createElement('button')
+    b.type='button';b.id='guardar10';b.title='Guardar lección';b.setAttribute('aria-label','Guardar lección');b.innerHTML=icon('bookmark');b.onclick=()=>$('pin').click()
+    fila.className='tit18';h.before(fila);fila.append(h,b)
+  }
   guardar10()
+  aprende18()
 }
+// «Qué aprenderás»: a la vista en PC, plegado debajo de las ideas en celular.
+const cel18=matchMedia('(max-width:850px)')
+function aprende18(){
+  const lista=document.querySelector('#activity .obj10'),ideas=$('ideas28')
+  if(!lista||!ideas)return
+  const antes=$('aprende18'),tag=cel18.matches?'DETAILS':'H3'
+  if(antes?.tagName===tag)return
+  const t=document.createElement(tag);t.id='aprende18'
+  if(cel18.matches){t.innerHTML='<summary>Qué aprenderás'+icon('down')+'</summary>';t.append(lista);ideas.after(t)}
+  else{t.textContent='Qué aprenderás';ideas.previousElementSibling.before(t,lista)}
+  antes?.remove()
+}
+cel18.addEventListener('change',aprende18)
 
 aulaFetch('/aula',{method:'POST',headers:{'X-DOV':'1'},body:'{}'}).then(async r=>r.ok?load(null,await r.json()):gate()).catch(()=>gate())
 
@@ -2242,7 +2260,7 @@ async function openWeek21(l){
  box.appendChild(frame);document.body.appendChild(box);
  activeWeek={l,box,frame};
  box.addEventListener('cancel',e=>{e.preventDefault();weekClose21(frame.contentWindow,'exit')});
- frame.src='semana21.html?v=19c2647f2f';
+ frame.src='semana21.html?v=77ea0c2cfe';
  box.showModal()
 }
 async function weekApi21(w,params){
