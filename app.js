@@ -1907,7 +1907,7 @@ function about29(){
     ${follow?'<a class="outline follow29" target="_blank" rel="noopener noreferrer" href="'+esc(profile)+'">Perfil en LinkedIn</a>':''}</div>
     ${'<button class="outline requirements29">'+icon('seal')+' Ver requisitos del certificado</button>'}</div>`
 }
-const arte30=n=>'<img class="arte30" alt="" src="archivo/f'+n+'.jpg">'
+const arte30=n=>'<img class="arte30" alt="" src="archivo/f'+n+'.jpg?v=19c2647f2f">'
 // «Curso ficticio» va como etiqueta, fuera del título.
 function titulo30(){const [t,e]=course.name.split(' · ');return esc(t)+(e?' <span class="et30">'+esc(e)+'</span>':'')}
 function resumen30(final){
@@ -2242,7 +2242,7 @@ async function openWeek21(l){
  box.appendChild(frame);document.body.appendChild(box);
  activeWeek={l,box,frame};
  box.addEventListener('cancel',e=>{e.preventDefault();weekClose21(frame.contentWindow,'exit')});
- frame.src='semana21.html';
+ frame.src='semana21.html?v=19c2647f2f';
  box.showModal()
 }
 async function weekApi21(w,params){

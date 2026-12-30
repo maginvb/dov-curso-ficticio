@@ -1650,3 +1650,7 @@ header :focus-visible{outline-color:white}
 .student #hub .gran30.chica30{grid-template-columns:210px minmax(0,1fr)}.gran30.chica30 .arte30{width:210px}
 .student #hub .gran30>div{padding:18px 24px}.student #hub .cursos30 h3{font-size:16px}.cursos30 .arte30{height:112px}
 }
+
+/* El buscador empieza donde empieza el contenido, también dentro de una lección. */
+@media screen and (min-width:851px){.student header #findLesson{position:absolute;top:12px;margin:0!important;left:calc(196px + clamp(24px,3vw,44px))}}
+@media screen and (min-width:1101px){.student header #findLesson{left:calc(220px + clamp(24px,3vw,44px))}}
