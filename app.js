@@ -278,8 +278,9 @@ $('award').onclick=award
 $('myProgress').onclick=()=>page('progress')
 $('findLesson').onclick=()=>browse('search')
 $('account').onclick=()=>{
-  modal(course.user,btn('savedList','Lecciones guardadas','cuenta31')+btn('policy','Privacidad','cuenta31')+btn('signOut','Borrar mi avance y empezar de nuevo','cuenta31 danger'))
+  modal(course.user,btn('savedList','Lecciones guardadas','cuenta31')+btn('ayuda10','Ayuda','cuenta31')+btn('policy','Privacidad','cuenta31')+btn('signOut','Borrar mi avance y empezar de nuevo','cuenta31 danger'))
   $('savedList').onclick=()=>page('library')
+  $('ayuda10').onclick=()=>{dialogBox.close();showInfo(false)}
   $('policy').onclick=()=>{dialogBox.close();$('privacy').click()}
   $('signOut').onclick=()=>{
     modal('¿Borrar tu avance?','<p>Perderás las lecciones vistas, los tests, el simulador y el certificado de muestra. No se puede deshacer.</p><div class="actions">'+btn('noBorrar','Conservar mi avance','primary')+btn('siBorrar','Sí, borrar todo','danger')+'</div>')
@@ -381,7 +382,8 @@ function enableCaptions(){
   t.default=true;
   t.src=captions;
   videoPlayer.append(t);
-  t.track.mode='showing'}
+  t.track.mode='hidden'
+  marcas10()}
 // Cada respuesta y cada texto tienen su propia caducidad. Solo escribe quien edita.
 const DRAFTS='dov282:',DAYS7=7*86400000,OWNER=DRAFTS+'cuenta'
 let pendingWrites=new Set(),draftClosed=false
@@ -753,9 +755,9 @@ function panel(){
     if(!l.desc)a.querySelector('p:not(.required)')?.remove()
     keyIdeas(l,a)
     const meta=$('viewed')
-    p.firstElementChild.textContent='Lección '+(course.at+1)+' de '+course.items.length+' · '+l.chapter
+    p.firstElementChild.textContent='Lección '+(course.at+1)+' de '+course.items.length
     $('activity').querySelector('.required')?.remove()
-    if(l.intro&&course.objectives)a.insertAdjacentHTML('afterbegin','<h3>Objetivos</h3><p class="pre29">'+esc(course.objectives)+'</p>')
+    if(l.intro&&course.objectives)a.querySelector('h3').insertAdjacentHTML('beforebegin','<h3>Objetivos</h3><ul class="obj10">'+course.objectives.split('\n').filter(Boolean).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>')
     meta.classList.add('sr')
   }
   refreshActions()
@@ -778,7 +780,8 @@ function action(text,fn,primary=false){
   button.onclick=fn
   $('actions').append(button)
 }
-function refreshActions(){
+function refreshActions(){acciones();acciones10()}
+function acciones(){
   const l=currentLesson(),s=l.story
   $('actions').replaceChildren()
   $('feedback').textContent=''
@@ -807,7 +810,7 @@ function refreshActions(){
     const target=actionable.find(x=>x.i>=next)||actionable[0]
     if(target){
       const sequential=target.i===next
-      action(sequential?'Siguiente lección →':'Ir a lo que falta →',()=>{
+      action(sequential?'Siguiente: '+target.v.name:'Ir a lo que falta',()=>{
         select(target.i)
         if(target.step>0)moveTo(target.step)
       },true)
@@ -830,12 +833,12 @@ function refreshActions(){
   }
   const step=tab===4&&s?.end&&!l.casePassed?4:tab===2&&l.tries&&!l.passed?2:pendingStep(l)
   if(step===0){
-    action(l.pos||!l.duration?'Continuar video':'Reproducir video',async()=>{
-      closeSheetIfOpen()
-      moveTo(0,false)
-      $('stage').scrollIntoView({block:'nearest'})
-      await videoPlayer.play()
-    },true)
+    // El test se abre al ver el video; mientras tanto se anuncia.
+    if(l.quiz.length){
+      action('Siguiente: Test del capítulo',()=>{},true)
+      $('actions').lastChild.disabled=true
+      $('feedback').textContent='El test se abre cuando termines el video.'
+    }else if(next<course.items.length)action('Siguiente: '+course.items[next].name,()=>visit(next),true)
   }else if(step===2){
     if(l.chapterTest&&missing29(l)>=0){
       action('Completar videos del capítulo',()=>visit(missing29(l)),true)
@@ -1162,6 +1165,8 @@ function select(i){
   const lesson=currentLesson()
   syncNote(lesson.offline?'Recupera tu avance desde '+time(lesson.restart)+'.':'')
   videoPlayer.hidden=$('tools').hidden=!lesson.video
+  $('stage').classList.remove('visto10','quieto10')
+  marcas10();mandos10()
   $('drop').hidden=$('art').hidden=!!lesson.video
   $('stage').classList.toggle('empty',!lesson.video)
   if(lesson.video){
@@ -1881,12 +1886,7 @@ function chapterLabel291(name,ids){
   const test=ids.some(i=>course.items[i].quiz.length&&!course.items[i].passed)
   return '<span class="chapterName291">'+esc(name)+'</span><span class="videoCount291">'+(n<ids.length?n+' de '+ids.length:test?'Falta el test':'Completo')+'</span>'
 }
-function studentSide(){
-  const list=$('list'),open=new Set([...list.querySelectorAll('details[open]')].map(d=>d.dataset.ch))
-  list.innerHTML=chapters29().map(({name,ids},n)=>`<details data-ch="${n}" ${ids.includes(course.at)||open.has(String(n))?'open':''}><summary>${chapterLabel291(name,ids)}<i>${icon('down')}</i></summary>${rows29(ids)}</details>`).join('')+finalRow291()
-  wire29(list)
-  highlightStep()
-}
+function studentSide(){lista10()}
 function attachmentLink29(l,index){
   if(!l.attachment)return ''
   const detail=Number.isInteger(index)?'<small>Lección '+(index+1)+' · '+esc(l.name)+'</small>':''
@@ -2039,6 +2039,104 @@ async function readCover(file){
   }finally{bitmap.close()}
 }
 
+
+// Lección ordenada: una sola fila de controles, dentro del video.
+Object.assign(paths,{vol:'M3 9v6h4l6 5V4L7 9ZM17 8.500q3 3.500 0 7',mudo:'M3 9v6h4l6 5V4L7 9ZM17 9l5 6m0-6-5 6'})
+const escena=$('stage')
+videoPlayer.tabIndex=-1
+escena.insertAdjacentHTML('beforeend','<button type="button" id="gran10" aria-label="Reproducir video">'+icon('play')+'</button>'+
+  '<div id="ctl10"><p id="sub10" hidden></p><div id="mandos10"><p id="hora10"></p><div id="pista10"><input type="range" id="barra10" min="0" max="1" step="0.1" value="0" aria-label="Posición del video"><span id="marcas10" aria-hidden="true"></span></div>'+
+  '<div id="fila10"><button type="button" id="play10"></button><button type="button" id="voz10"></button><button type="button" id="cc10" aria-label="Subtítulos" title="Subtítulos">'+icon('cc')+'</button><button type="button" id="full10"></button></div></div></div>')
+$('play10').after($('back'),$('forward'),$('speed'))
+$('back').textContent='−10';$('forward').textContent='+10'
+let subs10=true,reposo10
+const poner10=(id,ic,t)=>{const b=$(id);if(b.title===t)return;b.innerHTML=icon(ic);b.title=t;b.setAttribute('aria-label',t)}
+function mandos10(){
+  if(!course)return
+  const l=currentLesson(),v=videoPlayer,total=v.duration||l.duration||0,t=Math.min(v.currentTime||0,total)
+  poner10('play10',v.paused?'play':'pause',v.paused?'Reproducir':'Pausar')
+  poner10('voz10',v.muted?'mudo':'vol',v.muted?'Activar sonido':'Silenciar')
+  poner10('full10',document.fullscreenElement?'leave':'full',document.fullscreenElement?'Salir de pantalla completa':'Pantalla completa')
+  $('cc10').setAttribute('aria-pressed',String(subs10))
+  $('hora10').textContent=time(t)+' / '+time(total)
+  const barra=$('barra10')
+  barra.max=total||1;barra.value=t
+  barra.style.setProperty('--va',(total?100*t/total:0)+'%')
+  barra.setAttribute('aria-valuetext',time(t)+' de '+time(total))
+  for(const m of $('marcas10').children)m.classList.toggle('ya',+m.dataset.t<=t&&t>0)
+  const cue=subs10&&(t>0||!v.paused)&&subtitleCues().findLast(c=>c.t<=t)
+  $('sub10').hidden=!cue
+  if(cue&&$('sub10').textContent!==cue.s)$('sub10').textContent=cue.s
+}
+function marcas10(){
+  const l=currentLesson()
+  $('marcas10').innerHTML=(l.ideas||'').split('\n').map(x=>x.match(/^(\d+):([0-5]\d)\s/)).filter(Boolean).slice(0,3).map(m=>60*m[1]+ +m[2])
+    .map(t=>'<i data-t="'+t+'" style="left:'+100*t/l.duration+'%"></i>').join('')
+}
+// Los controles se retiran solos mientras el video avanza.
+function despierta10(){
+  escena.classList.remove('quieto10')
+  clearTimeout(reposo10)
+  if(!videoPlayer.paused)reposo10=setTimeout(()=>{if(!videoPlayer.paused&&!$('ctl10').querySelector(':focus-visible'))escena.classList.add('quieto10')},2800)
+}
+const alterna10=()=>{if(videoPlayer.paused)videoPlayer.play().catch(()=>{});else videoPlayer.pause()}
+$('gran10').onclick=()=>{alterna10();$('play10').focus({preventScroll:true})}
+$('play10').onclick=alterna10
+$('voz10').onclick=()=>{videoPlayer.muted=!videoPlayer.muted}
+$('cc10').onclick=()=>{subs10=!subs10;mandos10()}
+$('full10').onclick=()=>{
+  if(document.fullscreenElement)document.exitFullscreen()
+  else if(escena.requestFullscreen)escena.requestFullscreen().catch(()=>{})
+  else videoPlayer.webkitEnterFullscreen?.()
+}
+$('barra10').oninput=e=>{videoPlayer.currentTime=+e.target.value;mandos10()}
+$('barra10').onkeydown=e=>{
+  const d={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5}[e.key]
+  if(d){e.preventDefault();videoPlayer.currentTime=Math.max(0,Math.min(videoPlayer.duration||0,videoPlayer.currentTime+d))}
+}
+let toque10=false
+videoPlayer.addEventListener('pointerdown',e=>{toque10=e.pointerType==='touch'&&escena.classList.contains('quieto10');despierta10()})
+videoPlayer.addEventListener('click',()=>{if(!toque10)alterna10()})
+videoPlayer.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();alterna10()}})
+for(const e of ['pointermove','keydown','focusin'])escena.addEventListener(e,despierta10)
+for(const e of ['play','pause','timeupdate','seeked','volumechange','loadedmetadata','emptied','ended'])videoPlayer.addEventListener(e,mandos10)
+for(const e of ['play','pause'])videoPlayer.addEventListener(e,despierta10)
+videoPlayer.addEventListener('play',()=>escena.classList.add('visto10'))
+videoPlayer.addEventListener('webkitbeginfullscreen',()=>{for(const t of videoPlayer.textTracks)t.mode=subs10?'showing':'hidden'})
+videoPlayer.addEventListener('webkitendfullscreen',()=>{for(const t of videoPlayer.textTracks)t.mode='hidden'})
+document.addEventListener('fullscreenchange',mandos10)
+
+// Lista: el capítulo actual abierto, un círculo por estado y la duración a la derecha.
+let capitulo10=-1
+const punto10=ok=>'<b class="pt10'+(ok?' ok10':'')+'" aria-hidden="true">'+(ok?icon('tick'):'')+'</b>'
+function lista10(){
+  const list=$('list'),abiertos=new Set(capitulo10===course.at?[...list.querySelectorAll('details[open]')].map(d=>d.dataset.ch):[])
+  capitulo10=course.at
+  const fila=(i,k,ok,t,nota,extra='')=>'<div class="unit29"><button class="lesson" data-go="'+i+'" data-k="'+k+'">'+punto10(ok)+'<span>'+(ok?'<span class="sr">Hecho. </span>':'')+esc(t)+extra+'</span><em>'+nota+'</em></button></div>'
+  const u=course.items.length-1,f=course.items[u],listo=finalReady(f)
+  list.innerHTML=chapters29().map(({name,ids},n)=>{
+    const ok=ids.every(i=>videoReady(course.items[i])&&(!course.items[i].quiz.length||course.items[i].passed))
+    return '<details data-ch="'+n+'" '+(ids.includes(course.at)||abiertos.has(String(n))?'open':'')+'><summary>'+(ok?punto10(true)+'<span class="sr">Completo. </span>':'')+'<span>'+esc(name)+'</span><i>'+icon('down')+'</i></summary>'+
+      ids.map(i=>{const l=course.items[i];return fila(i,0,videoReady(l),l.name,time(l.duration),'<small class="sr" data-stamp="'+i+'">'+esc(stamp(l))+'</small>')+
+        (l.quiz.length?fila(i,2,l.passed,'Test del capítulo',l.passed?'Aprobado':l.tries?(l.tries<l.maxTries?'Quedan '+(l.maxTries-l.tries):'Sin intentos'):l.quiz.length+' preguntas'):'')}).join('')+'</details>'
+  }).join('')+(f.finalCase&&f.story?'<div class="unit29 fin10"><button class="lesson" data-go="'+u+'" data-k="4">'+(f.casePassed?punto10(true):icon(listo?'bag':'lock'))+'<span>Simulador final</span><em>'+(f.casePassed?'Aprobado':listo?'Disponible':'')+'</em></button></div>':'')
+  wire29(list)
+  highlightStep()
+}
+
+// Debajo de las ideas: qué sigue y guardar.
+function guardar10(){
+  const b=$('guardar10'),s=currentLesson().saved
+  if(b){b.innerHTML=icon('bookmark')+(s?'Guardada':'Guardar');b.setAttribute('aria-pressed',String(!!s))}
+}
+new MutationObserver(()=>{if(course&&!course.admin)guardar10()}).observe($('pin'),{attributes:true,attributeFilter:['aria-pressed']})
+function acciones10(){
+  if(course.admin||tab!==0)return
+  const b=document.createElement('button')
+  b.type='button';b.id='guardar10';b.className='outline';b.onclick=()=>$('pin').click()
+  $('actions').append(b)
+  guardar10()
+}
 
 aulaFetch('/aula',{method:'POST',headers:{'X-DOV':'1'},body:'{}'}).then(async r=>r.ok?load(null,await r.json()):gate()).catch(()=>gate())
 
