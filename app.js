@@ -1785,8 +1785,10 @@ $('backHome').onclick=()=>page('home')
 $('brand').onclick=()=>{if(course&&!course.admin)page('home')}
 $('dock').innerHTML=Object.entries(sections).map(([k,[i,t]])=>'<button data-page="'+k+'" data-nombre="'+t+'">'+icon(i)+t+'</button>').join('')
 for(const button of $('dock').children)button.onclick=()=>page(button.dataset.page)
+$('dock').insertAdjacentHTML('beforeend','<button id="ayuda15" data-nombre="Ayuda">'+icon('help')+'Ayuda</button>')
+$('ayuda15').onclick=()=>showInfo(false)
 function markNav(view){
-  for(const b of $('dock').children)b.setAttribute('aria-current',b.dataset.page===view?'page':'false')
+  for(const b of $('dock').querySelectorAll('[data-page]'))b.setAttribute('aria-current',b.dataset.page===view?'page':'false')
 }
 function showClass(){
   hub.hidden=true;hub.replaceChildren();main.hidden=false;markNav('classes')
@@ -1905,7 +1907,7 @@ function about29(){
     ${follow?'<a class="outline follow29" target="_blank" rel="noopener noreferrer" href="'+esc(profile)+'">Perfil en LinkedIn</a>':''}</div>
     ${'<button class="outline requirements29">'+icon('seal')+' Ver requisitos del certificado</button>'}</div>`
 }
-const arte30=n=>'<img class="arte30" alt="" src="archivo/'+n+'.svg">'
+const arte30=n=>'<img class="arte30" alt="" src="archivo/f'+n+'.jpg">'
 // «Curso ficticio» va como etiqueta, fuera del título.
 function titulo30(){const [t,e]=course.name.split(' · ');return esc(t)+(e?' <span class="et30">'+esc(e)+'</span>':'')}
 function resumen30(final){
@@ -1940,15 +1942,15 @@ function page(view,keepScroll=false){
   const list=course.items,total=list.length,num=list.filter(videoReady).length,i=goal(),l=list[i<0?course.at:i]
   const complete=list.every(done),chapters=chapters29()
   const cta=btn('resume28',(complete?(course.issued?'Ver mi certificado':'Dar mi opinión y obtener certificado'):continueLabel())+' '+icon('arrow'),'primary')
-  const summary=`<div class="meter29"><strong>${lessonCount(num,total)+(num===1?' vista':' vistas')}</strong>${bar(num,total)}</div>`
+  const summary=`<div class="meter29"><strong>${lessonCount(num,total)+(num===1?' vista':' vistas')}</strong><strong class="pct15">${Math.round(num/total*100)} %</strong>${bar(num,total)}</div>`
   const shortcuts=`<div class="short29">${btn('myLibrary29',icon('bookmark')+' Mis recursos')+btn('myCert29',icon('seal')+' Mis certificados')}</div>`
   const outline=chapters.map(({name,ids})=>`<details class="chapter29" ${ids.includes(i)||view==='classes'?'open':''}><summary>${chapterLabel291(name,ids)}</summary>${rows29(ids)}</details>`).join('')+finalRow291()
   let html='<h1>'+sections[view][1]+'</h1>'
   if(view==='home'){
     const first=esc(course.user.trim().split(/\s+/)[0])
     html=`<h1>${first}, ${complete?'completaste tu curso':num||l.pos?'tu potencial sigue creciendo':'hoy despega tu potencial'}</h1>
-    <div class="gran30">${arte30('a0')}<div><small>${resumen30()}</small><h2>${titulo30()}</h2>${summary}${cta}</div></div>${shortcuts}
-    <h2 class="sec30">Próximos cursos</h2><div class="cursos30">${['Reuniones que sí deciden','Feedback que se entiende','Tu tiempo como jefe'].map((t,n)=>'<div>'+arte30('p'+(n+1))+'<div><h3>'+t+'</h3><p>Próximamente</p></div></div>').join('')}</div>`
+    <div class="gran30">${arte30(0)}<div><small>${resumen30()}</small><h2>${titulo30()}</h2>${summary}${cta}</div></div>${shortcuts}
+    <h2 class="sec30">Próximos cursos</h2><div class="cursos30">${['Reuniones que sí deciden','Feedback que se entiende','Tu tiempo como jefe'].map((t,n)=>'<div>'+arte30(n+1)+'<div><h3>'+t+'</h3><p>Próximamente</p></div></div>').join('')}</div>`
   }else if(view==='library'){
     const saved=list.map((l,j)=>l.saved?j:-1).filter(j=>j>=0)
     const files=list.map(attachmentLink29).join('')
@@ -1956,7 +1958,7 @@ function page(view,keepScroll=false){
   }else if(view==='classes'){
     const paso=pendingStep(l),titulo=complete?'¡Aprobaste el curso!':paso===4?'Simulador final':paso===2?'Test del capítulo':esc(l.name)
     html=`<button class="volver30" id="volver30">‹ Inicio</button><h1>${titulo30()}</h1><p class="cuenta30">${resumen30(true)}</p>
-    <div class="gran30 chica30">${arte30('a'+Math.max(0,list.indexOf(l)))}<div><small>${complete?'Curso completado':paso===4?'Tu primera semana como jefe':paso===2?esc(l.chapter):'Lección '+(i+1)+' · '+time(l.duration)}</small><h2>${titulo}</h2>${summary}${cta}</div></div>
+    <div class="gran30 chica30">${arte30(0)}<div><small>${complete?'Curso completado':paso===4?'Tu primera semana como jefe':paso===2?esc(l.chapter):'Lección '+(i+1)+' · '+time(l.duration)}</small><h2>${titulo}</h2>${summary}${cta}</div></div>
     <h2 class="sec30">Lecciones del curso</h2>${temario30(complete?-1:i,paso)}${about29()}`
   }
   else if(view==='progress'){

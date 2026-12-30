@@ -1608,3 +1608,45 @@ header :focus-visible{outline-color:white}
 
 /* Solo la inicial: el nombre completo ya sale en el saludo y dentro del menú. */
 .student #account .nom30{display:none}
+
+/* Inicio con fotos: tarjeta celeste a todo el ancho. */
+.student #hub .gran30{padding:0;gap:0;border:0;background:#e4eef8;border-radius:18px;overflow:hidden;align-items:stretch}
+.gran30 .arte30,.gran30.chica30 .arte30,.cursos30 .arte30{height:100%;aspect-ratio:auto;border-radius:0;object-position:50% 0}
+.student #hub .gran30>div{max-width:none;min-width:0;align-self:center}
+.student #hub .gran30 .meter29{max-width:none}
+#hub .meter29 .pct15{margin-left:auto}
+#hub .gran30 progress{background:white}#hub .gran30 progress::-webkit-progress-bar{background:white}
+.gran30 .et30{background:white}
+.student #hub .cursos30>div{background:white;border-color:#dedede;overflow:hidden;padding:0}
+.student #hub .cursos30 h3{margin:0 0 3px}.student #hub .cursos30 p{margin:0}
+@media screen and (max-width:850px){
+#ayuda15{display:none!important}
+.student #hub .gran30{grid-template-columns:minmax(0,1fr)}
+.gran30 .arte30{height:215px}.gran30.chica30 .arte30{height:150px;object-position:50% 14%}
+.student #hub .gran30>div{padding:16px 18px 18px}
+.student #hub .gran30 h2{font-size:23px}
+.student #hub .gran30 .primary{white-space:normal;min-height:48px}
+.student #hub .cursos30>div{grid-template-columns:124px minmax(0,1fr);gap:14px;min-height:92px}
+.cursos30 .arte30{height:92px}.student #hub .cursos30>div>div{padding:8px 10px 8px 0}
+}
+@media screen and (min-width:851px){
+.student #dock #ayuda15{margin-top:auto}
+.student #support #help{display:none!important}
+.student #hub[data-view=home]{padding-top:22px;padding-bottom:18px}
+.student #hub .gran30{grid-template-columns:350px minmax(0,1fr);min-height:244px}
+.student #hub .gran30.chica30{grid-template-columns:270px minmax(0,1fr);min-height:188px}
+.gran30 .arte30,.gran30.chica30 .arte30{position:absolute;inset:0}
+.student #hub .gran30{position:relative}
+.gran30 .arte30{width:350px}.gran30.chica30 .arte30{width:270px}
+.student #hub .gran30>div{grid-column:2;padding:20px 36px}
+.student #hub .gran30 h2{font-size:29px}.student #hub .chica30 h2{font-size:25px}
+.student #hub .sec30{margin:20px 0 10px}
+.student #hub .cursos30>div{display:block;border-radius:16px}
+.cursos30 .arte30{height:140px}
+.student #hub .cursos30>div>div{padding:12px 18px 14px}.student #hub .cursos30 h3{font-size:18px}
+}
+@media screen and (min-width:851px) and (max-width:1100px){
+.student #hub .gran30{grid-template-columns:250px minmax(0,1fr)}.gran30 .arte30{width:250px}
+.student #hub .gran30.chica30{grid-template-columns:210px minmax(0,1fr)}.gran30.chica30 .arte30{width:210px}
+.student #hub .gran30>div{padding:18px 24px}.student #hub .cursos30 h3{font-size:16px}.cursos30 .arte30{height:112px}
+}
