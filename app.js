@@ -121,9 +121,6 @@ const logo='<span class="wordmark"><img src="dov.png" alt="DOV Learning" width="
 const drawer=()=>main.classList.contains('show')
 function toggle(open){
   if(innerWidth>850){
-    main.classList.toggle('closed',!open)
-    $('menu').setAttribute('aria-expanded',String(open))
-    if(!open)$('menu').focus()
     return
   }
   main.classList.toggle('show',open)

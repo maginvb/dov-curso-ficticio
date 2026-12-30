@@ -1599,3 +1599,9 @@ header :focus-visible{outline-color:white}
 .student .overview #panel #actions .primary{flex:1 1 100%}.student .overview #panel #actions .outline{flex:1 1 100%;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){#ctl10{transition:none}}
+
+.student header #menu{display:none!important}
+@media screen and (min-width:851px){.student #index #closeList{display:none}}
+/* El buscador no cambia de sitio al entrar a una lección. */
+@media screen and (min-width:851px){.student:has(#hub[hidden]) #findLesson{margin-left:calc(clamp(24px,3vw,44px) + 62px)}}
+@media screen and (min-width:1101px){.student:has(#hub[hidden]) #findLesson{margin-left:calc(clamp(24px,3vw,44px) + 86px)}}
