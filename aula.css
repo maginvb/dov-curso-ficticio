@@ -1605,3 +1605,6 @@ header :focus-visible{outline-color:white}
 /* El buscador no cambia de sitio al entrar a una lección. */
 @media screen and (min-width:851px){.student:has(#hub[hidden]) #findLesson{margin-left:calc(clamp(24px,3vw,44px) + 62px)}}
 @media screen and (min-width:1101px){.student:has(#hub[hidden]) #findLesson{margin-left:calc(clamp(24px,3vw,44px) + 86px)}}
+
+/* Solo la inicial: el nombre completo ya sale en el saludo y dentro del menú. */
+.student #account .nom30{display:none}
