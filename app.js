@@ -1812,7 +1812,7 @@ function continueLabel(){
   if(!l)return course.issued?'Ver mi certificado':'Obtener certificado'
   if(pendingStep(l)===2)return l.tries>=l.maxTries?'Revisar intentos':l.chapterTest?'Ir al test del capítulo':'Ir al cuestionario'
   if(pendingStep(l)===4)return l.finalCase?'Ir al simulador final':'Ir al simulador'
-  return (l.pos>0&&l.pos<l.duration-.4||i>0?'Continuar lección ':'Empezar lección ')+(i+1)
+  return (l.pos>0&&l.pos<l.duration-.4||i>0?'Continuar':'Empezar')
 }
 function validCover(src){return !!src&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+=*$/.test(src)}
 function coverUrl(l){
