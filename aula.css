@@ -1494,3 +1494,18 @@ header :focus-visible{outline:3px solid #003e84;outline-offset:-3px}
 /* En celular la franja blanca del video sigue hasta los bordes: el logo no queda en un recuadro. */
 @media screen and (max-width:850px){.student #wrap.vertical28:not(.immersive) #stage{background:#003e84}.student #wrap.vertical28:not(.immersive) #stage video{background:linear-gradient(white 15.94%,#003e84 15.94%)}}
 .primary:disabled,.primary:disabled:hover,button.primary[disabled],.student #panel .primary:disabled,dialog .primary:disabled{background:#e4eef8;color:#4d4d4d;opacity:1;box-shadow:none}
+
+/* Marco azul: barra y menú son una sola pieza; el logo oficial para fondo azul. */
+@media screen{
+header,.student header,.guest header{background:#003e84;border:0;color:white}
+header button,.student #menu,.student:has(#hub[hidden]) #backHome{color:white}
+.student #menu:hover,.student #backHome:hover,.student #account:hover{background:#003e84;color:white;box-shadow:inset 0 0 0 1.5px white}
+.student #findLesson,.student #findLesson:hover{background:white;border:1px solid white;color:#4d4d4d}
+.student #account{color:white}.student #account span{background:white;color:#003e84}
+header :focus-visible{outline-color:white}
+}
+@media screen and (min-width:851px){.student #dock{border-top-right-radius:0}}
+@media screen and (max-width:850px){.student header{border:0}
+.student #wrap.vertical28:not(.immersive) #stage video{background:#003e84}}
+@media screen and (min-width:851px){.student:has(#hub:not([hidden])) header::after{content:"";position:absolute;left:var(--riel);top:100%;width:20px;height:20px;background:radial-gradient(circle at 100% 100%,transparent 19.5px,#003e84 20px);pointer-events:none}}
+@media screen and (max-width:850px){.student #findLesson,.student #findLesson:hover{background:none;border:1.5px solid white;color:white}}
