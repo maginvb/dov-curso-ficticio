@@ -1509,3 +1509,20 @@ header :focus-visible{outline-color:white}
 .student #wrap.vertical28:not(.immersive) #stage video{background:#003e84}}
 @media screen and (min-width:851px){.student:has(#hub:not([hidden])) header::after{content:"";position:absolute;left:var(--riel);top:100%;width:20px;height:20px;background:radial-gradient(circle at 100% 100%,transparent 19.5px,#003e84 20px);pointer-events:none}}
 @media screen and (max-width:850px){.student #findLesson,.student #findLesson:hover{background:none;border:1.5px solid white;color:white}}
+
+/* Lección con menos azul: la lista del curso va en blanco. */
+@media screen{
+.student #index,.student #list details,.student #list details[open] summary{background:white;color:#17212e}
+.student #index :is(button,.lesson span,summary,.push,#percent,svg),.student #index h2{color:#17212e}
+.student #index :is(#percent,.lesson small,.tiny,.vs){color:#4d4d4d}
+.student #index :is(.unit29,details,summary,.vs){border-color:#dedede}
+.student #index .unit29:has(.active){background:white}
+.student #index button:hover,.student #index summary:hover{background:#f4f4f4;box-shadow:none}
+.student #index .lesson.active,.student #index .unit29:has(.active) .lesson.active{background:none;box-shadow:none}
+.student #index :has(>.lesson.active){background:#e4eef8;box-shadow:inset 4px 0 #003e84}
+.student #index .lesson.active :is(span,svg){color:#003e84}
+.student #index .track{background:#e6e6e6}.student #index #bar{background:#003e84}
+.student #index button:focus-visible,.student #index summary:focus-visible{outline-color:#003e84}
+.student #index{border-right:1px solid #dedede}
+.student *{scrollbar-width:thin;scrollbar-color:#c4c4c4 transparent}
+}
