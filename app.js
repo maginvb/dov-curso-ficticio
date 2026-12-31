@@ -113,7 +113,7 @@ function notifyUser(t){
   note.scrollIntoView({block:'nearest'})
   clearTimeout(toastTimeout);
   toastTimeout=setTimeout(()=>$('toast').textContent='',4400)}
-let course,tab=0,captions='',previousTime=null,ranges=[],timer,queue=Promise.resolve()
+let course,tab=0,previousTime=null,ranges=[],timer,queue=Promise.resolve()
 const currentLesson=()=>course.items[course.at], done=lesson=>lesson.done,time=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')
 
 const header=document.querySelector('header'), sidebar=document.querySelector('aside'), content=document.querySelector('section')
@@ -364,23 +364,6 @@ function renderNotes(l,a){
 function subtitleCues(){
   return currentLesson().text.split('\n').map(s=>s.match(/^(\d+):([0-5]\d)\s+(.+)/)).filter(Boolean).map(a=>({t:60*+a[1]+ +a[2],s:a[3]})).sort((a,b)=>a.t-b.t)}
 
-function enableCaptions(){
-  videoPlayer.innerHTML='';
-  if(captions)URL.revokeObjectURL(captions);
-  let a=subtitleCues();
-  if(!a.length)return;
-  let fmt=n=>new Date(1000*n).toISOString().slice(11,23)
-  captions=URL.createObjectURL(new Blob(['WEBVTT\n\n'+a.map((x,i)=>fmt(x.t)+' --> '+
-    fmt(a[i+1]?.t||Math.max(currentLesson().duration,x.t+3))+'\n'+x.s+'\n\n').join('')],{type:'text/vtt'}));
-  let t=document.createElement('track');
-  t.kind='captions';
-  t.label='Español';
-  t.srclang='es';
-  t.default=true;
-  t.src=captions;
-  videoPlayer.append(t);
-  t.track.mode='hidden'
-  marcas10()}
 // Cada respuesta y cada texto tienen su propia caducidad. Solo escribe quien edita.
 const DRAFTS='dov282:',DAYS7=7*86400000,OWNER=DRAFTS+'cuenta'
 let pendingWrites=new Set(),draftClosed=false
@@ -1172,7 +1155,7 @@ function select(i){
       if(lesson!==currentLesson())return;
       if(lesson.pos>0&&lesson.pos<videoPlayer.duration-.4)videoPlayer.currentTime=lesson.pos
       videoPlayer.playbackRate=+$('speed').value;
-      enableCaptions()}
+      marcas10()}
     videoPlayer.src=rutaVideo(lesson.video)
     // Prepara este video y el siguiente.
     for(const l of course.items.slice(course.at,course.at+2))traerVideo(l.video).then(url=>{
@@ -1907,7 +1890,7 @@ function about29(){
     ${follow?'<a class="outline follow29" target="_blank" rel="noopener noreferrer" href="'+esc(profile)+'">Perfil en LinkedIn</a>':''}</div>
     ${'<button class="outline requirements29">'+icon('seal')+' Ver requisitos del certificado</button>'}</div>`
 }
-const arte30=n=>'<img class="arte30" alt="" src="archivo/f'+n+'.jpg?v=77ea0c2cfe">'
+const arte30=n=>'<img class="arte30" alt="" src="archivo/f'+n+'.jpg?v=89bae09b9d">'
 // «Curso ficticio» va como etiqueta, fuera del título.
 function titulo30(){const [t,e]=course.name.split(' · ');return esc(t)+(e?' <span class="et30">'+esc(e)+'</span>':'')}
 function resumen30(final){
@@ -2044,11 +2027,11 @@ Object.assign(paths,{vol:'M3 9v6h4l6 5V4L7 9ZM17 8.500q3 3.500 0 7',mudo:'M3 9v6
 const escena=$('stage')
 videoPlayer.tabIndex=-1
 escena.insertAdjacentHTML('beforeend','<button type="button" id="gran10" aria-label="Reproducir video">'+icon('play')+'</button>'+
-  '<div id="ctl10"><p id="sub10" hidden></p><div id="mandos10"><p id="hora10"></p><div id="pista10"><input type="range" id="barra10" min="0" max="1" step="0.1" value="0" aria-label="Posición del video"><span id="marcas10" aria-hidden="true"></span></div>'+
-  '<div id="fila10"><button type="button" id="play10"></button><button type="button" id="voz10"></button><button type="button" id="cc10" aria-label="Subtítulos" title="Subtítulos">'+icon('cc')+'</button><button type="button" id="full10"></button></div></div></div>')
-$('play10').after($('back'),$('forward'),$('speed'))
-$('back').textContent='−10';$('forward').textContent='+10'
-let subs10=true,reposo10
+  '<div id="ctl10"><div id="mandos10"><div id="pista10"><input type="range" id="barra10" min="0" max="1" step="0.1" value="0" aria-label="Posición del video"><span id="marcas10" aria-hidden="true"></span></div>'+
+  '<div id="fila10"><button type="button" id="play10"></button><button type="button" id="voz10"></button><p id="hora10"></p><button type="button" id="full10"></button></div></div></div>')
+// La transcripción queda para quien usa lector de pantalla.
+escena.insertAdjacentHTML('afterend','<p id="texto19" class="sr"></p>')
+let reposo10
 const poner10=(id,ic,t)=>{const b=$(id);if(b.title===t)return;b.innerHTML=icon(ic);b.title=t;b.setAttribute('aria-label',t)}
 function mandos10(){
   if(!course)return
@@ -2056,19 +2039,16 @@ function mandos10(){
   poner10('play10',v.paused?'play':'pause',v.paused?'Reproducir':'Pausar')
   poner10('voz10',v.muted?'mudo':'vol',v.muted?'Activar sonido':'Silenciar')
   poner10('full10',document.fullscreenElement?'leave':'full',document.fullscreenElement?'Salir de pantalla completa':'Pantalla completa')
-  $('cc10').setAttribute('aria-pressed',String(subs10))
   $('hora10').textContent=time(t)+' / '+time(total)
   const barra=$('barra10')
   barra.max=total||1;barra.value=t
   barra.style.setProperty('--va',(total?100*t/total:0)+'%')
   barra.setAttribute('aria-valuetext',time(t)+' de '+time(total))
   for(const m of $('marcas10').children)m.classList.toggle('ya',+m.dataset.t<=t&&t>0)
-  const cue=subs10&&(t>0||!v.paused)&&subtitleCues().findLast(c=>c.t<=t)
-  $('sub10').hidden=!cue
-  if(cue&&$('sub10').textContent!==cue.s)$('sub10').textContent=cue.s
 }
 function marcas10(){
   const l=currentLesson()
+  $('texto19').textContent=l.video?'Transcripción del video. '+subtitleCues().map(c=>c.s).join(' '):''
   $('marcas10').innerHTML=(l.ideas||'').split('\n').map(x=>x.match(/^(\d+):([0-5]\d)\s/)).filter(Boolean).slice(0,3).map(m=>60*m[1]+ +m[2])
     .map(t=>'<i data-t="'+t+'" style="left:'+100*t/l.duration+'%"></i>').join('')
 }
@@ -2082,7 +2062,6 @@ const alterna10=()=>{if(videoPlayer.paused)videoPlayer.play().catch(()=>{});else
 $('gran10').onclick=()=>{alterna10();$('play10').focus({preventScroll:true})}
 $('play10').onclick=alterna10
 $('voz10').onclick=()=>{videoPlayer.muted=!videoPlayer.muted}
-$('cc10').onclick=()=>{subs10=!subs10;mandos10()}
 $('full10').onclick=()=>{
   if(document.fullscreenElement)document.exitFullscreen()
   else if(escena.requestFullscreen)escena.requestFullscreen().catch(()=>{})
@@ -2101,8 +2080,6 @@ for(const e of ['pointermove','keydown','focusin'])escena.addEventListener(e,des
 for(const e of ['play','pause','timeupdate','seeked','volumechange','loadedmetadata','emptied','ended'])videoPlayer.addEventListener(e,mandos10)
 for(const e of ['play','pause'])videoPlayer.addEventListener(e,despierta10)
 videoPlayer.addEventListener('play',()=>escena.classList.add('visto10'))
-videoPlayer.addEventListener('webkitbeginfullscreen',()=>{for(const t of videoPlayer.textTracks)t.mode=subs10?'showing':'hidden'})
-videoPlayer.addEventListener('webkitendfullscreen',()=>{for(const t of videoPlayer.textTracks)t.mode='hidden'})
 document.addEventListener('fullscreenchange',mandos10)
 
 // Lista: el capítulo actual abierto, un círculo por estado y la duración a la derecha.
@@ -2260,7 +2237,7 @@ async function openWeek21(l){
  box.appendChild(frame);document.body.appendChild(box);
  activeWeek={l,box,frame};
  box.addEventListener('cancel',e=>{e.preventDefault();weekClose21(frame.contentWindow,'exit')});
- frame.src='semana21.html?v=77ea0c2cfe';
+ frame.src='semana21.html?v=89bae09b9d';
  box.showModal()
 }
 async function weekApi21(w,params){
