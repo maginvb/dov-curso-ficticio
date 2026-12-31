@@ -6,13 +6,13 @@
 // Si hay una versión más nueva, la trae y recarga una sola vez.
 fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(async v=>{
   v=v.trim()
-  if(!/^[0-9a-f]{10}$/.test(v)||v==='4234ae56d0'||sessionStorage.version===v)return
+  if(!/^[0-9a-f]{10}$/.test(v)||v==='828f1b63d8'||sessionStorage.version===v)return
   sessionStorage.version=v
   await fetch(location.pathname,{cache:'reload'})
   location.reload()
 }).catch(()=>{})
 </script>
-<link rel="stylesheet" href="aula.css?v=4234ae56d0"></head><body class="loading">
+<link rel="stylesheet" href="aula.css?v=828f1b63d8"></head><body class="loading">
 <header><button id="menu" aria-expanded="true" aria-controls="index" class="ico" aria-label="Mostrar u ocultar contenido" data-i="menu"></button><div id="brand"><img src="dov-azul.png" alt="DOV Learning" width="888" height="414"></div><nav class="learner dock" id="dock"></nav><div id="topTitle"></div>
 <button id="findLesson" class="learner" aria-label="Buscar en el curso" data-i="search"><span>Buscar en el curso</span></button>
 <button id="myProgress" class="learner" aria-label="Mi avance" data-i="chart"><span>Mi avance</span></button>
@@ -29,4 +29,4 @@ fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').th
 <dialog id="unsaved" aria-labelledby="leaveTitle"><h2 id="leaveTitle">Hay cambios sin guardar</h2><p>Guarda un borrador para continuar después. Los alumnos seguirán viendo la última publicación.</p><div class="actions"><button id="editKeep" class="outline" autofocus>Seguir editando</button><button id="editSave" class="primary">Guardar borrador</button><button id="editDiscard" class="danger">Descartar cambios</button></div></dialog><input type="file" hidden accept="video/mp4" id="file"><div role="status" id="toast"></div>
 <div id="gate"></div>
 <footer id="support"><button id="help">Ayuda</button><button id="myKey" hidden>Mi clave</button><button id="privacy">Privacidad</button></footer>
-<dialog id="info" aria-labelledby="infoTitle"><div class="row"><h2 id="infoTitle"></h2><button class="push" id="dismissInfo" aria-label="Cerrar información">×</button></div><div id="infoText"></div></dialog><script src="reglas.js?v=4234ae56d0"></script><script src="demo.js?v=4234ae56d0"></script><script src="app.js?v=4234ae56d0"></script></body></html>
+<dialog id="info" aria-labelledby="infoTitle"><div class="row"><h2 id="infoTitle"></h2><button class="push" id="dismissInfo" aria-label="Cerrar información">×</button></div><div id="infoText"></div></dialog><script src="reglas.js?v=828f1b63d8"></script><script src="demo.js?v=828f1b63d8"></script><script src="app.js?v=828f1b63d8"></script></body></html>

@@ -227,7 +227,7 @@ function crearAula(curso, D, opciones = {}) {
     exige(datos.alumno, 'Escribe tu nombre para entrar.', 401)
     if (ruta === '/aula') {
       const ult = curso.items.map(l => [estado(l).studyAt ?? 0, l.id]).filter(x => x[0]).sort((a, b) => b[0] - a[0])[0]
-      return {...curso, issued: !!datos.certificado, admin: false, user: propio(datos.alumno), account: 'demo', last: ult ? ult[1] : '',
+      return {...curso, issued: !!datos.certificado, issuedOn: datos.certificado?.issued, admin: false, user: propio(datos.alumno), account: 'demo', last: ult ? ult[1] : '',
         items: curso.items.map(l => visible(l, estado(l)))}
     }
     if (ruta === '/ayuda') return {}

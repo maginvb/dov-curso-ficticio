@@ -270,7 +270,10 @@ function browse(mode){
 function award(){
   if(drawer())toggle(false)
   if(course.items.every(done))certificate()
-  else page('certs')
+  else{
+    page('classes')
+    const r=$('req22');r.open=true;r.scrollIntoView({block:'center'});r.firstElementChild.focus({preventScroll:true})
+  }
 }
 $('award').onclick=award
 $('myProgress').onclick=()=>page('classes')
@@ -986,7 +989,7 @@ function face29(i){
 async function certificate(){
   async function issue(body){
     const c=await post('/certificado',body)
-    course.issued=true
+    course.issued=true;course.issuedOn=c.issued
     if(!hub.hidden)page(hub.dataset.view)
     side()
     refreshActions();cert()
@@ -1831,6 +1834,14 @@ function attachmentLink29(l,index){
   const detail=Number.isInteger(index)?'<small>Lección '+(index+1)+' · '+esc(l.name)+'</small>':''
   return '<button type="button" class="file29" data-hoja="'+esc(l.id)+'">'+icon('hoja30')+'<span>'+(detail?'':'Ver ')+esc((l.resource||'recurso').replace(/\.pdf$/,''))+detail+'</span></button>'
 }
+function requisitos22(){
+  const list=course.items,tests=list.filter(l=>l.quiz.length),cases=list.filter(l=>l.story)
+  const req=(a,b,t,i)=>`<p class="req29">${icon(a===b?'tick':i)} ${t}<strong>${a} de ${b}</strong></p>`
+  return `<details id="req22"><summary>Requisitos del certificado${icon('down')}</summary>${req(list.filter(videoReady).length,list.length,'Videos completados','play')}
+    ${tests.length?req(tests.filter(l=>l.passed).length,tests.length,'Tests aprobados','quiz'):''}
+    ${cases.length?req(cases.filter(l=>l.casePassed).length,cases.length,cases.length===1?'Simulador aprobado':'Simuladores aprobados','bag'):''}
+    ${req(0,1,'Opinión al finalizar','opina')}</details>`
+}
 function about29(){
   const profile=course.linkedin||''
   const follow=/^https:\/\/(?:(?:www|[a-z]{2})\.)?linkedin\.com\/in\/[\w%\-]+\/?$/.test(profile)
@@ -1845,9 +1856,9 @@ function about29(){
     <p>${esc(course.welcome)}</p>${objectives.length?'<h3>Qué aprenderás</h3><ul>'+objectives.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':''}
     <div class="teacher29">${portrait?'<img alt="" class="teacherPhoto29" src="'+portrait+'">':''}<div><small>Instructor</small><h3>${esc(course.teacher||'DOV Learning')}</h3>${esc(course.bio)}</div>
     ${follow?'<a class="outline follow29" target="_blank" rel="noopener noreferrer" href="'+esc(profile)+'">Perfil en LinkedIn</a>':''}</div>
-    ${'<button class="outline requirements29">'+icon('seal')+' Ver requisitos del certificado</button>'}</div>`
+    ${course.issued?'':requisitos22()}</div>`
 }
-const arte30=n=>'<img class="arte30" alt="" src="archivo/f'+n+'.jpg?v=4234ae56d0">'
+const arte30=n=>'<img class="arte30" alt="" src="archivo/f'+n+'.jpg?v=828f1b63d8">'
 // «Curso ficticio» va como etiqueta, fuera del título.
 function titulo30(){const [t,e]=course.name.split(' · ');return esc(t)+(e?' <span class="et30">'+esc(e)+'</span>':'')}
 function resumen30(final){
@@ -1900,13 +1911,10 @@ function page(view,keepScroll=false){
     <div class="gran30 chica30">${arte30(0)}<div><small>${complete?'Curso completado':paso===4?'Tu primera semana como jefe':paso===2?esc(l.chapter):'Lección '+(i+1)+' · '+time(l.duration)}</small><h2>${titulo}</h2>${summary}${cta}</div></div>
     <h2 class="sec30">Lecciones del curso</h2>${temario30(complete?-1:i,paso)}${about29()}`
   }else if(view==='certs'){
-    const req=(a,b,t,i)=>`<p class="req29">${icon(a===b?'tick':i)} ${t}<strong>${a} de ${b}</strong></p>`
-    const tests=list.filter(l=>l.quiz.length),cases=list.filter(l=>l.story)
-    html=`<h1>Mis certificados</h1><h2>${titulo30()}</h2>${req(list.filter(videoReady).length,total,'Videos completados','play')}
-      ${tests.length?req(tests.filter(l=>l.passed).length,tests.length,'Tests aprobados','quiz'):''}
-      ${cases.length?req(cases.filter(l=>l.casePassed).length,cases.length,cases.length===1?'Simulador aprobado':'Simuladores aprobados','bag'):''}
-      ${req(+course.issued,1,course.issued?'Certificado emitido':'Opinión al finalizar','opina')}
-      <p>${complete?(course.issued?'Tu certificado está disponible.':'¡Aprobaste! Solo falta tu opinión para ver el certificado.'):'Completa las actividades pendientes y comparte tu opinión.'}</p>${cta}`
+    const fecha=course.issued&&course.issuedOn?new Date(course.issuedOn+'T12:00:00').toLocaleDateString('es-PE',{day:'numeric',month:'long',year:'numeric'}):''
+    html='<h1>Mis certificados</h1>'+(course.issued?
+      `<div class="cert22"><span>${icon('diploma')}</span><div><h2>${titulo30()}</h2><p>${fecha?'Obtenido el '+fecha:'Obtenido'}</p></div>${btn('verCert22','Ver certificado','primary')}</div>`:
+      `<div class="nada22">${icon('diploma')}<h2>${complete?'Tu certificado está casi listo':'Aún no tienes certificados'}</h2><p>${complete?'Ya aprobaste '+esc(course.name.split(' · ')[0])+'. Solo falta tu opinión.':'Cuando termines un curso, su certificado aparecerá aquí.'}</p>${complete?btn('verCert22','Dar mi opinión','primary'):btn('irCursos22','Ir a Mis cursos','primary')}</div>`)
   }
   hub.innerHTML=html
   wire29(hub)
@@ -1915,8 +1923,8 @@ function page(view,keepScroll=false){
   const curso=view==='home'||view==='courses'?hub.querySelector('.gran30'):null
   if(curso)curso.onclick=e=>{if(!e.target.closest('#resume28'))page('classes')}
   if($('volver30'))$('volver30').onclick=()=>page('courses')
-  const link=hub.querySelector('.requirements29')
-  if(link)link.onclick=()=>page('certs')
+  if($('verCert22'))$('verCert22').onclick=certificate
+  if($('irCursos22'))$('irCursos22').onclick=()=>page('courses')
   if(!keepScroll){hub.focus({preventScroll:true});window.scrollTo(0,0)}
 }
 
@@ -2176,7 +2184,7 @@ async function openWeek21(l){
  box.appendChild(frame);document.body.appendChild(box);
  activeWeek={l,box,frame};
  box.addEventListener('cancel',e=>{e.preventDefault();weekClose21(frame.contentWindow,'exit')});
- frame.src='semana21.html?v=4234ae56d0';
+ frame.src='semana21.html?v=828f1b63d8';
  box.showModal()
 }
 async function weekApi21(w,params){
