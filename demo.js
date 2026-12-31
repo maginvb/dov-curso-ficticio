@@ -2,7 +2,7 @@
 const GUARDADO = 'dov-demo-1'
 let memoria = null
 const aulaLista = (async () => {
-  const [curso, contenido] = await Promise.all(['curso.json?v=89bae09b9d', 'simulador.json?v=89bae09b9d'].map(f => fetch(f).then(r => {
+  const [curso, contenido] = await Promise.all(['curso.json?v=4234ae56d0', 'simulador.json?v=4234ae56d0'].map(f => fetch(f).then(r => {
     if (!r.ok) throw Error('No se pudo cargar el curso. Actualiza la página.')
     return r.json()
   })))
